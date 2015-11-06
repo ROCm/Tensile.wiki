@@ -1,1 +1,1 @@
-[[Images/CobaltLogo_2_tiny.png]]
+[[Images/CobaltLogo_040.png]]
