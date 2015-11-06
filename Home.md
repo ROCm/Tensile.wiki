@@ -1,2 +1,2 @@
 
-![[Images/CobaltLogo_2_small.png]]
+!(Cobalt)[Images/CobaltLogo_2_small.png]
