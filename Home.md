@@ -1,1 +1,1 @@
-Welcome to the Cobalt wiki!
+[[Images/CobaltLogo_2_tiny.png]]
