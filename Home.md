@@ -1,1 +1,1 @@
-[[Images/CobaltLogo_2_small.png =100x]]
+[[Images/CobaltLogo_2_small.png]]
