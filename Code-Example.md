@@ -1,4 +1,4 @@
-Below is an example of how to call the Cobalt API from your application.
+Below is an example of how to call the Cobalt API from your application. If you link with CobaltLogger, this sample would write an xml file with the specified problem. If you link with CobaltLib (after you've built CobaltLib), it would actually enqueue kernels and write output data into the buffer tensorOnDeviceC.
 
 ```c++
 /*
