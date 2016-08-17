@@ -23,7 +23,7 @@ Cobalt has many different parameters which it can tweak when writing solutions a
 - num kernels dim0
 - num kernels dim1
 
-The combinatorics of all these options lead to huge number of kernels that Cobalt can generate. Cobalt therefore provides three levels of thoroughness in generating candidate kernels to benchmark: exhaustive, thorough, fast (few).
+The combinatorics of all these options lead to huge number of kernels that Cobalt can generate. Cobalt therefore provides three levels of thoroughness in generating candidate kernels to benchmark: exhaustive, thorough, fast (few). Cobalt's default mode is Fast, so the fewest number of kernels will be generated (tens to hundreds); the thoroughness can be modified in SolutionCandidateGenerator.py.
 
 # Exhaustive
 This mode won't bother generating solutions, it will just count them; it's just for fun. It can generate **tens of millions of kernels per problem type**. GEMM itself has many tens of problem types and beyond GEMM (higher dimensionality) there are many more problem types.
