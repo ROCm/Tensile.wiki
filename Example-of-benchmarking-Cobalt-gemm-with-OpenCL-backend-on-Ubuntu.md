@@ -15,7 +15,7 @@ to set the environment variables you want. Also make sure
 
       e.g. if I let stride = 96, stride_incr = 96. sizeMax = 5760, 
 
-      Cobalt will benchmark square matrix size range [0, 5760] with increment 96. 
+      Cobalt will benchmark square matrices of size ranging [0, 5760] with increment 96. 
 
         so in total, there is 5760/96 = 60 matrix problems           
 
