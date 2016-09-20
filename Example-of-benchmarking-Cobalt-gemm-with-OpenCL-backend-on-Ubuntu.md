@@ -52,7 +52,7 @@ to set the environment variables you want. Also make sure
 
 1.   "cd Cobalt_BUILD/CobaltBenchmark" 
 
-     run the benchmark executable provided 
+     run the benchmark executable generated 
 
       "./CobaltBenchmark > output.txt"
 
