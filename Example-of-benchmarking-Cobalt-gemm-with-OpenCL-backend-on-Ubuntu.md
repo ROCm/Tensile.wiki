@@ -23,7 +23,7 @@ to set the environment variables you want. Also make sure
    Choose OpenCL as the backend. 
    Say, the Cobalt building folder is Cobalt_BUILD
 
-1. "cd Cobalt_BUILD/clients"
+1. "cd Cobalt_BUILD"
   
    "make" 
    
