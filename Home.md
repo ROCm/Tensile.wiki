@@ -2,7 +2,7 @@
 
 A **tool** for creating a benchmark-driven backend library for GEMMs, GEMM-like problems (such as batched GEMM), N-dimensional tensor contractions, and anything else that multiplies two multi-dimensional objects together on a GPU.
 
-Walkthrough for creating a custom CoaltLib backend library for your application:
+Walkthrough for creating a custom CobaltLib backend library for your application:
 
 1. Enumerate what GEMM-like problems your application seeks to solve; see [[Creating Problems|Creating-Problems]].
 2. Build the [[CobaltBenchmark|CobaltBenchmark]] target (automated with [[CMake|CMake]]); doing so will have [[CobaltGenBenchmark|CobaltGen]] create a list of [[solution candidates|How-Many-Solutions]] to be included in the benchmark.
