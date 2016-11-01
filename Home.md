@@ -1,5 +1,7 @@
 [[Images/CobaltLogo_040.png]]
 
+&tau;ensil&Sigma;
+
 A **tool** for creating a benchmark-driven backend library for GEMMs, GEMM-like problems (such as batched GEMM), N-dimensional tensor contractions, and anything else that multiplies two multi-dimensional objects together on a GPU.
 
 Walkthrough for creating a custom CobaltLib backend library for your application:
