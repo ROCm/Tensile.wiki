@@ -1,8 +1,8 @@
 # Logging Problems to XML File
-The first step to using Cobalt is to enumerate what problems you want Cobalt to solve, and write them to an xml file. The two ways of doing this are
+The first step to using Tensile is to enumerate what problems you want Tensile to solve, and write them to an xml file. The two ways of doing this are
 
-1. Use one of Cobalt's [[clients (GEMM or DNN)|Clients]] whose sole purpose is to log problems to an xml file.
-2. Incorporate Cobalt into your own application (see the [[code example|Code-Example]]) and link it with CobaltLogger. CobaltLogger use the same API as CobaltLib, but rather than creating and enqueueing and solving problems, it just writes them to a file; see the [[GEMM or DNN clients|Clients]] for reference.
+1. Use one of Tensile's [[clients (GEMM or DNN)|Clients]] whose sole purpose is to log problems to an xml file.
+2. Incorporate Tensile into your own application (see the [[code example|Code-Example]]) and link it with TensileLogger. TensileLogger use the same API as TensileLib, but rather than creating and enqueueing and solving problems, it just writes them to a file; see the [[GEMM or DNN clients|Clients]] for reference.
 
 # Example Problems
 
@@ -20,7 +20,7 @@ The indices describe the dimensionality of the problem being solved. A GEMM oper
 
 Whenever an index shows up in multiple tensors, those tensors must be the same size along that dimension but they may have different strides.
 
-There are 3 categories of indices/dimensions that Cobalt deals with: free, batch and bound.
+There are 3 categories of indices/dimensions that Tensile deals with: free, batch and bound.
 
 ## Free Indices
 Free indices are the indices of tensor C which come in pairs; one of the pair shows up in tensor A while the other shows up in tensor B. In the really crazy example above, i/j/k/l are the 4 free indices of tensor C. Indices i and k come from tensor A and indices j and l come from tensor B.
@@ -32,5 +32,5 @@ Batch indices are the indices of tensor C which shows up in both tensor A and te
 The final type of indices are called bound indices or summation indices. These indices do not show up in tensor C; they show up in the summation symbol (Sum[k]) and in tensors A and B. It is along these indices that we perform the inner products (pairwise multiply then sum).
 
 # Limitations
-Problem supported by Cobalt must meet the following conditions:
+Problem supported by Tensile must meet the following conditions:
 1. There must be at least one pair of free indices.

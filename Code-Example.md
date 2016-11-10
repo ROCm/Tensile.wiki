@@ -1,33 +1,33 @@
-Below is an example of how to call the Cobalt API from your application. If you link with CobaltLogger, this sample would write an xml file with the specified problem. If you link with CobaltLib (after you've built CobaltLib), it would actually enqueue kernels and write output data into the buffer tensorOnDeviceC.
+Below is an example of how to call the Tensile API from your application. If you link with TensileLogger, this sample would write an xml file with the specified problem. If you link with TensileLib (after you've built TensileLib), it would actually enqueue kernels and write output data into the buffer tensorOnDeviceC.
 
 ```c++
 /*
  * compiler has defined:
- * Cobalt_BACKEND_OPENCL12=1
- * Cobalt_BACKEND_HIP=0
+ * Tensile_BACKEND_OPENCL12=1
+ * Tensile_BACKEND_HIP=0
  */
 
-#include "Cobalt.h"
+#include "Tensile.h"
 
-  CobaltStatus status;
+  TensileStatus status;
 
   /* Setup
-   * Must be called before any other calls to Cobalt.
-   * The input parameter is an xml file name to where Cobalt's logger
+   * Must be called before any other calls to Tensile.
+   * The input parameter is an xml file name to where Tensile's logger
    * will record problem, solution and benchmark data.
    */
   std::string logFilePath = "/path/to/log/file.xml";
-  status = cobaltSetup( logFilePath.c_str() );
-  cobaltStatusCheck( status );
+  status = tensileSetup( logFilePath.c_str() );
+  tensileStatusCheck( status );
 
   /* TensorC
    * A tensor consists of a precision and a list of dimension
    * with each dimension having a stride and a size.
    * The dimensions should be ordered from smallest to largest stride;
-   * this is important for Cobalt's nomenclature.
+   * this is important for Tensile's nomenclature.
    */
-  CobaltTensor tensorC = cobaltCreateEmptyTensor();
-  tensorC.dataType = cobaltDataTypeSingle;
+  TensileTensor tensorC = tensileCreateEmptyTensor();
+  tensorC.dataType = tensileDataTypeSingle;
   tensorC.numDimensions = 2;
   tensorC.dimensions[0].stride = 1;
   tensorC.dimensions[0].size = 64;
@@ -35,8 +35,8 @@ Below is an example of how to call the Cobalt API from your application. If you 
   tensorC.dimensions[1].size = 256;
 
   /* TensorA */
-  CobaltTensor tensorA = cobaltCreateEmptyTensor();
-  tensorA.dataType = cobaltDataTypeSingle;
+  TensileTensor tensorA = tensileCreateEmptyTensor();
+  tensorA.dataType = tensileDataTypeSingle;
   tensorA.numDimensions = 2;
   tensorA.dimensions[0].stride = 1;
   tensorA.dimensions[0].size = 64;
@@ -44,8 +44,8 @@ Below is an example of how to call the Cobalt API from your application. If you 
   tensorA.dimensions[1].size = 1024;
 
   /* TensorB */
-  CobaltTensor tensorB = cobaltCreateEmptyTensor();
-  tensorB.dataType = cobaltDataTypeSingle;
+  TensileTensor tensorB = tensileCreateEmptyTensor();
+  tensorB.dataType = tensileDataTypeSingle;
   tensorB.numDimensions = 2;
   tensorB.dimensions[0].stride = 1;
   tensorB.dimensions[0].size = 256;
@@ -53,13 +53,13 @@ Below is an example of how to call the Cobalt API from your application. If you 
   tensorB.dimensions[1].size = 1024;
 
   /* Operation */
-  CobaltOperationType operationType = cobaltOperationTypeContraction;
-  CobaltDataType alphaType = cobaltDataTypeSingle;
-  CobaltDataType betaType = cobaltDataTypeSingle;
+  TensileOperationType operationType = tensileOperationTypeContraction;
+  TensileDataType alphaType = tensileDataTypeSingle;
+  TensileDataType betaType = tensileDataTypeSingle;
   bool useOffsets = true; // always true, for now
 
   /* Index Assignments
-   * Cobalt automatically assigns integers to indices/dimensions as follows:
+   * Tensile automatically assigns integers to indices/dimensions as follows:
    * Indices of tensor C are numbered 0->N-1 (number of dimensions of C).
    * Indices of summation are numbered beginning with N.
    * So, for the equation
@@ -83,17 +83,17 @@ Below is an example of how to call the Cobalt API from your application. If you 
   /* Device Profile
    * Because the optimal kernel may depend on which device is being targeted,
    * the target device is part of the "problem".
-   * The CobaltDeviceProfile is the list of CobaltDevices that you want
+   * The TensileDeviceProfile is the list of TensileDevices that you want
    * to run on; current only one device per profile is supported (no multi-gpu).
-   * You can create your own CobaltDeviceProfile object or have
-   * Cobalt's api enumerate them for you (shown below).
+   * You can create your own TensileDeviceProfile object or have
+   * Tensile's api enumerate them for you (shown below).
    */
   unsigned int numProfiles;
-  status = cobaltEnumerateDeviceProfiles(nullptr, &numProfiles);
-  cobaltStatusCheck( status );
-  CobaltDeviceProfile *deviceProfiles = new CobaltDeviceProfile[numProfiles];
-  cobaltEnumerateDeviceProfiles(deviceProfiles, &numProfiles);
-  CobaltDeviceProfile *deviceProfile = deviceProfiles[0];
+  status = tensileEnumerateDeviceProfiles(nullptr, &numProfiles);
+  tensileStatusCheck( status );
+  TensileDeviceProfile *deviceProfiles = new TensileDeviceProfile[numProfiles];
+  tensileEnumerateDeviceProfiles(deviceProfiles, &numProfiles);
+  TensileDeviceProfile *deviceProfile = deviceProfiles[0];
 
   /* Problem
    * The "problem" is the culmination of all prior objects;
@@ -105,8 +105,8 @@ Below is an example of how to call the Cobalt API from your application. If you 
    * try architecting your code to enqueue multiple times for each
    * problem creation / solution lookup.
    */
-  CobaltProblem problem;
-  status = cobaltCreateProblem(
+  TensileProblem problem;
+  status = tensileCreateProblem(
       &problem,
       tensorC,
       tensorA,
@@ -118,7 +118,7 @@ Below is an example of how to call the Cobalt API from your application. If you 
       betaType,
       useOffsets,
       deviceProfile);
-  cobaltStatusCheck( status );
+  tensileStatusCheck( status );
 
   /* Validate Problem
    * Since there's so much opportunity for mistakes in setting up the problem,
@@ -130,12 +130,12 @@ Below is an example of how to call the Cobalt API from your application. If you 
    * may be added later), so it recommended only for initial debugging help,
    * then removed for high-performance.
    */
-  status = cobaltValidateProblem( problem );
-  cobaltStatusCheck( status );
+  status = tensileValidateProblem( problem );
+  tensileStatusCheck( status );
 
 
   /* Solution
-   * After creating the problem description, we need Cobalt's backend
+   * After creating the problem description, we need Tensile's backend
    * to lookup and return which solution is the fastest for that problem.
    *
    * Performance: this function evaluates many conditionals,
@@ -148,16 +148,16 @@ Below is an example of how to call the Cobalt API from your application. If you 
    * try architecting your code to enqueue multiple times for each
    * problem creation / solution lookup.
    */
-  CobaltSolution solution;
-  status = cobaltGetSolutionForProblem( &solution, problem );
-  cobaltStatusCheck( status );
+  TensileSolution solution;
+  status = tensileGetSolutionForProblem( &solution, problem );
+  tensileStatusCheck( status );
 
   /* Destroy Problem
    * Problem can be destroyed as soon as getSolution returns since
    * solution object holds its own copy of the problem.
    */
-  status = cobaltDestroyProblem( problem );
-  cobaltStatusCheck( status );
+  status = tensileDestroyProblem( problem );
+  tensileStatusCheck( status );
 
   /* User Data
    * These are the data and OpenCL objects the user creates.
@@ -172,16 +172,16 @@ Below is an example of how to call the Cobalt API from your application. If you 
   cl_command_queue queue2 = nullptr; // user allocates
   cl_command_queue queue3 = nullptr; // user allocates
 
-  /* User Data -> Cobalt Data
-   * User's data must be stored in Cobalt's containers for the API
+  /* User Data -> Tensile Data
+   * User's data must be stored in Tensile's containers for the API
    * (this is so we can support multiple backends with one API).
    */
-  CobaltTensorData      tensorDataC{ tensorOnDeviceC, 0 };
-  CobaltTensorDataConst tensorDataA{ tensorOnDeviceA, 0 };
-  CobaltTensorDataConst tensorDataB{ tensorOnDeviceB, 0 };
-  CobaltScalarData alpha{ &alpha };
-  CobaltScalarData beta{ &beta };
-  CobaltControl control = cobaltCreateEmptyControl();
+  TensileTensorData      tensorDataC{ tensorOnDeviceC, 0 };
+  TensileTensorDataConst tensorDataA{ tensorOnDeviceA, 0 };
+  TensileTensorDataConst tensorDataB{ tensorOnDeviceB, 0 };
+  TensileScalarData alpha{ &alpha };
+  TensileScalarData beta{ &beta };
+  TensileControl control = tensileCreateEmptyControl();
   control.numQueues = 4;
   control.queues[0] = queue0;
   control.queues[1] = queue1;
@@ -198,7 +198,7 @@ Below is an example of how to call the Cobalt API from your application. If you 
    * kernel argument then clEnqueueNDRangeKernel(); that's it.
    * For the HIP backend, it just calls the enqueue command.
    */
-  status = cobaltEnqueueSolution(
+  status = tensileEnqueueSolution(
     solution,
     tensorDataC,
     tensorDataA,
@@ -206,7 +206,7 @@ Below is an example of how to call the Cobalt API from your application. If you 
     alpha,
     beta,
     &control );
-  cobaltStatusCheck( status );
+  tensileStatusCheck( status );
 
   /* Wait
    * The user is responsible for flushing / finishing the queues or waiting
@@ -221,24 +221,24 @@ Below is an example of how to call the Cobalt API from your application. If you 
    * the kernels in the global kernel map in case others solutions
    * use them.
    */
-  status = cobaltDestroySolution( solution );
-  cobaltStatusCheck( status );
+  status = tensileDestroySolution( solution );
+  tensileStatusCheck( status );
 
   /* Teardown
-   * After tearing down, Cobalt cleans up all its own memory
+   * After tearing down, Tensile cleans up all its own memory
    * (calls clReleaseKernel on the cached kernels), except maybe
    * for a few small global static objects on the stack and get deleted
    * upon exit of the application.
    */
-  status = cobaltTeardown();
-  cobaltStatusCheck( status );
+  status = tensileTeardown();
+  tensileStatusCheck( status );
 
 ```
 
 # Runtime Behavior
 
-For OpenCL only, the kernels are compiled during the first call to cobaltEnqueueSolution(); however, you can call enqueue with the tensorData pointers set to nullptr, and Cobalt will compile the kernels then return, giving users the option to pre-compile kernels when they want.
+For OpenCL only, the kernels are compiled during the first call to tensileEnqueueSolution(); however, you can call enqueue with the tensorData pointers set to nullptr, and Tensile will compile the kernels then return, giving users the option to pre-compile kernels when they want.
 
 After a kernel has been compiled, it is stored in a thread-local map, so it never has to be compiled again. Its gets mapped using the key {cl\_context, cl\_device, \*kernelString}, so using the same solution for a different device or context will trigger having to re-compile the kernel.
 
-Cobalt is designed to be thread safe. Any bugs you may find to the contrary, please help us fix them.
+Tensile is designed to be thread safe. Any bugs you may find to the contrary, please help us fix them.
