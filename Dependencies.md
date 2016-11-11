@@ -9,4 +9,4 @@ Python 2.7
   - Visual Studio 14 (2015)
   - GCC 4.8
 - For Tensile\_BACKEND = HIP
-  - HIP 1.1.2
+  - ROCM 1.2
