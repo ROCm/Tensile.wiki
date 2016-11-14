@@ -16,7 +16,7 @@ cmake --build . --target gemm
 This will create an xml file in build/ProblemXMLs. In this step, gemm is linking TensileLogger, which just logs the API calls to the problems xml file.
 
 ### Run TensileBenchmark
-```Python
+```sh
 python ../repo/TensileGen/Tensile.py --backend hip
 ```
 This will create an xml file in build/SolutionXMLs
