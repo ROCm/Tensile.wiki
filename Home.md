@@ -1,6 +1,6 @@
 A **tool** for creating a benchmark-driven backend library for GEMMs, GEMM-like problems (such as batched GEMM), N-dimensional tensor contractions, and anything else that multiplies two multi-dimensional objects together on a GPU.
 
-Overviow for creating a custom TensileLib backend library for your application:
+Overview for creating a custom TensileLib backend library for your application:
 
 1. Enumerate what GEMM-like problems your application seeks to solve; see [[Creating Problems|Creating-Problems]].
 2. Run [[TensileBenchmark|TensileBenchmark]] to produce a list of [[candidate solutions|How-Many-Solutions]] and benchmark them. 
