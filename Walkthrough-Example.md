@@ -11,7 +11,7 @@ cd build
 ```sh
 cmake ../repo
 cmake --build . --target gemm
-./clients/Debug/gemm
+./clients/gemm/gemm
 ```
 This will create an xml file in build/ProblemXMLs. In this step, gemm is linking TensileLogger, which just logs the API calls to the problems xml file.
 
