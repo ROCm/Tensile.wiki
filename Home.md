@@ -9,5 +9,6 @@ Overview for creating a custom TensileLib backend library for your application:
   - Solution classes which enqueue the [[kernels|Kernel-Architecture]].
   - A [[getSolutionForProblem()|TensileLib]] function which looks up the fastest solution for a problem.
 
+See the step by step [[Walkthrough Example|Walkthrough-Example]] for a tutorial.
 
 
