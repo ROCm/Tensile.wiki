@@ -3,7 +3,7 @@
 
 # Python
 - Python 2.7
-- PyYAML
+- PyYAML (Can be installed via apt, apt-get, yum or pip. Module is typically named python-yaml, pyyaml or PyYAML.)
 
 # Compilers
 - For Tensile\_BACKEND = OpenCL1.2
