@@ -2,13 +2,13 @@ A **tool** for creating a benchmark-driven backend library for GEMMs, GEMM-like 
 
 Overview for creating a custom TensileLib backend library for your application:
 
-1. Enumerate what GEMM-like problems your application seeks to solve; see [[Creating Problems|Creating-Problems]].
-2. Run [[TensileBenchmark|TensileBenchmark]] to produce a list of [[candidate solutions|How-Many-Solutions]] and benchmark them. 
-3. Add the [[TensileLib|TensileLib]] library to your application's CMake target; doing so will have [[TensileGenBackend|TensileGen]] write the customized library backend, based on your benchmark results. The library will consist of:
+1. Create a [[benchmark config.yaml|Benchmark-Config]] file.
+2. [[Run the benchmark|TensileBenchmark]] to produce a [[library logic.yaml|Library-Logic]] file. 
+3. Add the [[Tensile library|TensileLib]] to your application's CMake target. The Tensile library will be written, compiled and linked to your application at application-compile-time.
   - GPU kernels, written in [[HIP or OpenCL|Languages]].
   - Solution classes which enqueue the [[kernels|Kernel-Architecture]].
-  - A [[getSolutionForProblem()|TensileLib]] function which looks up the fastest solution for a problem.
+  - [[APIs|TensileLib]] which call the fastest solution for a problem.
 
-See the step by step [[Walkthrough Example|Walkthrough-Example]] for a tutorial.
+See the step-by-step [[Walkthrough Example|Walkthrough-Example]] for a tutorial.
 
 
