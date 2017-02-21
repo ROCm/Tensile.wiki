@@ -11,6 +11,13 @@ Overview for creating a custom TensileLib backend library for your application:
   - [[APIs|Tensile.lib]] which call the fastest solution for a problem.
 
 Example:
-
-
+```
+mkdir Tensile
+cd Tensile
+git clone https://github.com/RadeonOpenCompute/Tensile.git repo
+mkdir build
+cd build
+python ../repo/Tensile/Tensile.py ../repo/Tensile/Configs/sgemm.yaml .
+```
+After several minutes you will be able to run the library client.
 
