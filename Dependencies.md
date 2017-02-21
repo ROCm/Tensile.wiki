@@ -1,8 +1,9 @@
 # CMake
-CMake 2.8
+- CMake 2.8
 
 # Python
-Python 2.7
+- Python 2.7
+- PyYAML
 
 # Compilers
 - For Tensile\_BACKEND = OpenCL1.2
