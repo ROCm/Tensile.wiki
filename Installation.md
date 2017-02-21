@@ -20,5 +20,5 @@ Tensile can be installed via:
 
   ```
   git clone https://github.com/RadeonOpenCompute/Tensile.git
-  python Tensile/Tensile/Tensile.git config.yaml benchmark_path
+  python Tensile/Tensile/Tensile.py config.yaml benchmark_path
   ```
