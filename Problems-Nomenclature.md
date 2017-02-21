@@ -1,9 +1,3 @@
-# Logging Problems to XML File
-The first step to using Tensile is to enumerate what problems you want Tensile to solve, and write them to an xml file. The two ways of doing this are
-
-1. Use one of Tensile's [[clients (GEMM or DNN)|Clients]] whose sole purpose is to log problems to an xml file.
-2. Incorporate Tensile into your own application (see the [[code example|Code-Example]]) and link it with TensileLogger. TensileLogger use the same API as TensileLib, but rather than creating and enqueueing and solving problems, it just writes them to a file; see the [[GEMM or DNN clients|Clients]] for reference.
-
 # Example Problems
 
 - C\[i,j\] = Sum\[k\] A\[i,k\] * B\[k,j\] (GEMM; 2 free indices and 1 summation index)
