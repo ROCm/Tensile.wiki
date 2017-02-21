@@ -1,0 +1,1 @@
+Tensile's incremental and programmable benchmarking protocol is configured through an [[config.yaml|Benchmarking-Config]] file.
