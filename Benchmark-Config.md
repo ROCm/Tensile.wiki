@@ -63,7 +63,6 @@ LibraryLogic:
 LibraryClient:
 ```
 
-
 ## Global Parameters
  - **Name:** Prefix to add to API function names; typically name of device.
  - **PrintLevel:**  0=Tensile prints nothing, 1=prints some, 2=prints a lot.
@@ -83,5 +82,25 @@ LibraryClient:
  - **DeviceIdx:**  OpenCL or HIP device id.
  - **DataInitType:**  Initialize validation data with 0=random, 1=1's, 2=serial.
 
-
 The exhaustive list of global parameters and their defaults is stored in Common.py.
+
+## Benchmark / Solution Parameters
+ - **LoopDoWhile":** True=DoWhile loop, False=While or For loop
+ - **LoopTail":** Additional loop with LoopUnroll=1.
+ - **EdgeType":** Branch, Shift or None
+ - **EdgeMultiKernel":** Enqueue multiple kernels; True not supported.
+ - **PadLDS":** Padding to add to LDS rows to avoid bank conflicts; usually 0 or 1.
+ - **WorkGroupEdge":** Size of one edge of work-group, i.e., 8 means 8x8 work-group.
+ - **WorkGroupShape":** -1=2*WGExWGE, 0=WGExWGE, 1=WGExWGE*2
+ - **ThreadTileEdge":** Size of one edge of thread tile, i.e., 4 means 4x4 thread-tile.
+ - **ThreadTileShape":** Same as WorkGroupShape
+ - **SplitU":** Split up summation to create more concurrency; currently unsupported.
+ - **Prefetch":** True means loop should prefetch data one iteration ahead.
+ - **WorkGroupMapping":** In what order will work-groups compute C; affects cacheing.
+ - **LoopUnroll":** How many iterations to unroll inner loop; helps loading coalesced memory.
+ - **MacroTile":** Derrived from WorkGroup*ThreadTile.
+ - **DepthU":** Derrived from LoopUnroll*SplitU.
+ - **NumLoadsCoalescedA":** Number of loads from A in coalesced dimension.
+ - **NumLoadsCoalescedB":** Number of loads from B in coalesced dimension.
+
+The exhaustive list of solution parameters and their defaults is stored in Common.py.
