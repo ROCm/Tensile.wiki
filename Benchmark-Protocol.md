@@ -24,7 +24,6 @@ Tensile version 2 allows the user to manually interrupt the multiplicative serie
 
 To make the Tensile's programability more manageable for the user and developer, the benchmarking protocol has been split up into several steps encoded in a [[config.yaml|Benchmark-Config]] file. The below sections reference the following config.yaml. Note that this config.yaml has been created to be a simple illustration and doesn't not represent an actual good benchmark protocol. See the configs included in the repository (/Tensile/Configs) for examples of good benchmarking configs.
 
-
 ```
 BenchmarkProblems:
   - ProblemType:
@@ -60,6 +59,28 @@ BenchmarkProblems:
 A Solution is comprised of ~20 parameters, and all are needed to create a kernel. Therefore, during the first benchmark which determines which WorkGroupShape is fastest, what are the other 19 solution parameters which are used to describe the kernels that we benchmark? That's what InitialSolutionParameters are for. The solution used for benchmarking WorkGroupShape will use the parameters from InitialSolutionParameters. The user must choose good default solution parameters in order to correctly identify subsequent optimal parameters.
 
 ### Problem Sizes
+Each step of the benchmark can override what problem sizes will be benchmarked. A ProblemSizes entry is a list whose length is the number of indices in the ProblemType. A GEMM ProblemSizes must have 3 elements while a batched-GEMM ProblemSizes must have 4 elements. So, for a ProblemType of C[ij] = Sum[k] A[ik]*B[jk], the ProblemSizes elements represent [SizeI, SizeJ, SizeK]. For each index, there are 5 ways of specifying the sizes of that index:
+
+1. [1968]
+  - Benchmark only size 1968; n = 1.
+2. [16, 1920]
+  - Benchmark sizes 16 to 1968 using the default step size (=16); n = 123.
+3. [16, 32, 1968]
+  - Benchmark sizes 16 to 1968 using a step size of 32; n = 61.
+4. [64, 32, 16, 1968]
+  - Benchmark sizes from 64 to 1968 with a step size of 32. Also, increase the step size by 16 each iteration.
+  - This causes fewer sizes to be benchmarked when the sizes are large, and more benchmarks where the sizes are small; this is typically desired behavior.
+  - n = 16 (64, 96, 144, 208, 288, 384, 496, 624, 768, 928, 1104, 1296, 1504, 1728, 1968). The stride at the beginning is 32, but the stride at the end is 256.
+5. 0
+  - The size of this index is just whatever size index 0 is. For a 3-dimensional ProblemType, this allows benchmarking only a 2-dimensional or 1-dimensional slice of problem sizes.
+
+Here are a few examples of valid ProblemSizes for 3D GEMMs:
+
+```yaml
+ProblemSizes: [ [16, 128], [16, 128], [16, 128] ] # n = 512
+ProblemSizes: [ [16, 128], 0, 0] # n = 8
+ProblemSizes: [ [16, 16, 16, 5760], 0, [1024, 1024, 4096] ] # n = 108
+```
 
 ### Benchmark Common Parameters
 During this first phase of benchmarking, we examine parameters which will be the same for all solutions for this ProblemType. During each step of benchmarking, there is only 1 winner. In the above example we are benchmarking the dictionary {WorkGroupShape: [ -1, 0, 1 ], ThreadTileShape: [ -1, 0, 1 ]}.; therefore, this benchmark steps generates 9 solution candidates, and the winner will be the fastest WorkGroupShape/ThreadTileShape combination. Assuming the winner is WGS=0, TTS=0, then all solutions for this ProblemType will have WGE=0 and TTS=0. Also, once a parameter has been determined, all subsequent benchmarking steps will use this determined parameter rather than pulling values from InitialSolutionParameters. Because the common parameters will apply to all kernels, they are typically the parameters which are compiler-dependent or hardware-dependent rather than being tile-dependent.
@@ -81,4 +102,4 @@ In our example we join over the MacroTile (work-group x thread-tile). After fork
 After narrowing the list of fastest solutions through joining, you can continue to benchmark parameters, keeping one winning parameter per solution permutation.
 
 ### Benchmark Final Parameters
-After all the parameter benchmarking has been completed and the final list of fastest solution has been assembled, we can benchmark all the solution over a large set of ProblemSizes. This benchmark represent the final output of benchmarking; it outputs a .csv file where the rows are all the problem sizes and the columns are all the solutions. This is the information which gets analysed to produce the library logic.
+After all the parameter benchmarking has been completed and the final list of fastest solution has been assembled, we can benchmark all the solution over a large set of ProblemSizes. This benchmark represent the final output of benchmarking; it outputs a .csv file where the rows are all the problem sizes and the columns are all the solutions. This is the information which gets analysed to produce the [[library logic|Library-Logic]].
