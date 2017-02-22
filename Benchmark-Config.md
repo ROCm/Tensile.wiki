@@ -84,6 +84,27 @@ LibraryClient:
 
 The exhaustive list of global parameters and their defaults is stored in Common.py.
 
+## Problem Type Parameters
+ - **OperationType:** GEMM or TensorContraction.
+ - **DataType:** s, d, c, z, h
+ - **UseBeta:** False means library/solutions/kernel won't accept a beta parameter; thus beta=0.
+ - **UseInitialStrides:** False means data is contiguous in memory.
+ - **HighPrecisionAccumulate:** For tmpC += a*b, use twice the precision for tmpC as for DataType.
+ - **ComplexConjugateA:** True or False; ignored for real precision.
+ - **ComplexConjugateB:** True or False; ignored for real precision.
+
+For OperationType=GEMM only:
+
+ - **TransposeA:** True or False.
+ - **TransposeB:** True or False.
+ - **Batched:** True or False.
+
+For OperationType=TensorContraction only (showing batched gemm NT: C[ijk] = Sum[l] A[ilk] * B[jlk])
+
+ - **IndexAssignmentsA:** [0, 3, 2]
+ - **IndexAssignmentsB:** [1, 3, 2]
+ - **NumDimensionsC:** 3.
+
 ## Benchmark / Solution Parameters
  - **LoopDoWhile":** True=DoWhile loop, False=While or For loop
  - **LoopTail":** Additional loop with LoopUnroll=1.
