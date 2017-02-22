@@ -1,6 +1,6 @@
 Tensile uses an incremental and "programmable" [[benchmarking protocol|Benchmarking-Protocol]].
 
-Below is an example yaml file which Tensile uses to conduct a benchmark.
+## Example Benchmark Config.yaml File
 
 ```yaml
 Parameters:
@@ -62,6 +62,19 @@ LibraryLogic:
 
 LibraryClient:
 ```
+
+## Config.yaml Structure
+
+Top level data structure whose keys are **Parameters**, **BenchmarkProblems**, **LibraryLogic** and **LibraryClient**.
+
+ - **Parameters** contains a dictionary storing global parameters used for all parts of the benchmarking.
+ - **BenchmarkProblems** contains a list of **ProblemTypes** to benchmark.
+ - **LibraryLogic** contains a dictionary storing parameters for analyzing the benchmark data and designing how the backend library will select which Solution for certain ProblemSizes.
+   - **Dilation:** Smooth the data; convert problem sizes mapping to S[1], S[1], S[4], S[1], S[1] to S[1], S[1], S[1], S[1]. Makes solution selection logic is simpler.
+   - **Threshold:** If S[1] has been faster than S[4] for previous problem sizes, than S[4] must be faster than S[1] by threshold before logic switches to it. Makes solution selection logic is simpler.
+ - **LibraryClient** contains a dictionary storing parameters for actually creating the library and creating a client which calls into the library.
+   - N/A
+
 
 ## Global Parameters
  - **Name:** Prefix to add to API function names; typically name of device.
