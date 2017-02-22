@@ -1,4 +1,4 @@
-Tensile uses an incremental and "programmable" [[benchmarking protocol|Benchmarking-Protocol]].
+Tensile uses an incremental and "programmable" [[benchmarking protocol|Benchmark-Protocol]].
 
 ## Example Benchmark config.yaml
 
