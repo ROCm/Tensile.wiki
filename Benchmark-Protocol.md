@@ -1,5 +1,3 @@
-
-
 ### Old Benchmark Architecture was Intractable
 
 The benchmarking strategy from version 1 was vanilla flavored brute force:
@@ -9,7 +7,7 @@ The benchmarking strategy from version 1 was vanilla flavored brute force:
 (4 NumLoadsCoalescedBs)*
 (3 LoopUnrolls)*
 (5 BranchTypes)*
-...*(1024 ProblemSizes)=23,592,960 is a product series which grows very quickly. Adding one more boolean parameter doubles the number of kernel enqueues of the benchmark.
+...*(1024 ProblemSizes)=23,592,960 is a multiplicative series which grows very quickly. Adding one more boolean parameter doubles the number of kernel enqueues of the benchmark.
 
 ### Incremental Benchmark is Faster
 
