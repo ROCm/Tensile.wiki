@@ -1,7 +1,7 @@
 ### Old Benchmark Architecture was Intractable
 
 The benchmarking strategy from version 1 was vanilla flavored brute force:
-(8 WorkGroupz)*
+(8 WorkGroups)*
 (12 ThreadTiles)*
 (4 NumLoadsCoalescedAs)*
 (4 NumLoadsCoalescedBs)*
@@ -11,8 +11,8 @@ The benchmarking strategy from version 1 was vanilla flavored brute force:
 
 ### Incremental Benchmark is Faster
 
-Tensile version 2 allows the user to manually interrupt the product series with "additions" instead of "multiplies", i.e.,
-(8 WorkGroupz)*
+Tensile version 2 allows the user to manually interrupt the multiplicative series with "additions" instead of "multiplies", i.e.,
+(8 WorkGroups)*
 (12 ThreadTiles)+
 (4 NumLoadsCoalescedAs)*
 (4 NumLoadsCoalescedBs)*
