@@ -17,7 +17,7 @@ cd Tensile
 git clone https://github.com/RadeonOpenCompute/Tensile.git repo
 mkdir build
 cd build
-python ../repo/Tensile/Tensile.py ../repo/Tensile/Configs/sgemm.yaml .
+python ../repo/Tensile/Tensile.py ../repo/Tensile/Configs/sgemm_5760.yaml .
 ```
 After several minutes you will be able to run the library client.
 
