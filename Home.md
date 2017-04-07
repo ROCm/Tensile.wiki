@@ -2,7 +2,7 @@ A **tool** for creating a benchmark-driven backend library for GEMMs, GEMM-like 
 
 Overview for creating a custom TensileLib backend library for your application:
 
-1. [[Install|Installation]] Tensile (optional).
+1. [[Install|Installation]] Tensile (optional), or at least install the [[PyYAML dependency|Dependencies]] (mandatory).
 1. Create a [[benchmark config.yaml|Benchmark-Config]] file.
 2. [[Run the benchmark|Benchmark-Protocol]] to produce a [[library logic.yaml|Library-Logic]] file. 
 3. Add the [[Tensile library|Tensile.lib]] to your application's CMake target. The Tensile library will be written, compiled and linked to your application at application-compile-time.
@@ -12,6 +12,7 @@ Overview for creating a custom TensileLib backend library for your application:
 
 Example:
 ```
+sudo apt-get install python-yaml
 mkdir Tensile
 cd Tensile
 git clone https://github.com/RadeonOpenCompute/Tensile.git repo
