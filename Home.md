@@ -18,9 +18,9 @@ cd Tensile
 git clone https://github.com/RadeonOpenCompute/Tensile.git repo
 mkdir build
 cd build
-python ../repo/Tensile/Tensile.py ../repo/Tensile/Configs/rocblas_sgemm.yaml .
+python ../repo/Tensile/Tensile.py ../repo/Tensile/Configs/sgemm_5760.yaml .
 ```
-After 30-40 minutes of benchmarking, Tensile will print out the path to the client you can run.
+After a while of benchmarking, Tensile will print out the path to the client you can run.
 ```
 ./4_LibraryClient/build/client (this will print out the usage message)
 ./4_LibraryClient/build/client 0 5760 5760 5760 0
