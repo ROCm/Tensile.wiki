@@ -26,40 +26,43 @@ To make the Tensile's programability more manageable for the user and developer,
 
 ```
 BenchmarkProblems:
-  - ProblemType:
+  - # sgemm
+    - # Problem Type
       OperationType: GEMM
-    
-    InitialSolutionParameters:
-      - WorkGroupShape: [ 0 ]
-      - NumLoadsCoalescedA: [ 1 ]
-      - NumLoadsCoalescedB: [ 1 ]
-      - WorkGroupEdge: [ 16 ]
-      - ThreadTileEdge: [ 4 ]
+    - # Benchmark Size-Group
+      InitialSolutionParameters:
+        - WorkGroup: [ [ 16, 16, 1 ] ]
+        - NumLoadsCoalescedA: [ 1 ]
+        - NumLoadsCoalescedB: [ 1 ]
+        - ThreadTile: [ [ 4, 4 ] ]
 
-    BenchmarkCommonParameters:
-      - ProblemSizes: [ [512], [512], [512] ]
-      - WorkGroupShape: [ -1, 0, 1 ]
-        ThreadTileShape: [ -1, 0, 1 ]
-    ForkParameters:
-      - WorkGroupEdge: [8, 16]
-      - ThreadTileEdge: [2, 4, 8 ]
-    BenchmarkForkParameters:
-      - ProblemSizes: [ [2880], [2880], [2880] ]
-      - NumLoadsCoalescedA: [ 1, 2, 4, 8 ]
-      - NumLoadsCoalescedB: [ 1, 2, 4, 8 ]
-    JoinParameters:
-      - MacroTile
-    BenchmarkJoinParameters:
-      - LoopUnroll: [8, 16]
-    BenchmarkFinalParameters:
-      - ProblemSizes: [ [16, 128], [16, 128], [256] ]
+      BenchmarkCommonParameters:
+        - ProblemSizes:
+          - Range: [ [512], [512], [512] ]
+        - EdgeType: ["Branch", "ShiftPtr"]
+          PrefetchGlobalRead: [False, True]
+      ForkParameters:
+        - WorkGroup: [ [8, 32, 1], [16, 16, 1], [32, 8, 1] ]
+          ThreadTile: [ [2, 8], [4, 4], [8, 2] ]
+      BenchmarkForkParameters:
+        - ProblemSizes:
+          - Exact: [ 2880, 2880, 2880 ]
+        - NumLoadsCoalescedA: [ 1, 2, 4, 8 ]
+        - NumLoadsCoalescedB: [ 1, 2, 4, 8 ]
+      JoinParameters:
+        - MacroTile
+      BenchmarkJoinParameters:
+        - LoopUnroll: [8, 16]
+      BenchmarkFinalParameters:
+        - ProblemSizes:
+          - Range: [ [16, 128], [16, 128], [256] ]
 ```
 
 ### Initial Solution Parameters
 A Solution is comprised of ~20 parameters, and all are needed to create a kernel. Therefore, during the first benchmark which determines which WorkGroupShape is fastest, what are the other 19 solution parameters which are used to describe the kernels that we benchmark? That's what InitialSolutionParameters are for. The solution used for benchmarking WorkGroupShape will use the parameters from InitialSolutionParameters. The user must choose good default solution parameters in order to correctly identify subsequent optimal parameters.
 
 ### Problem Sizes
-Each step of the benchmark can override what problem sizes will be benchmarked. A ProblemSizes entry is a list whose length is the number of indices in the ProblemType. A GEMM ProblemSizes must have 3 elements while a batched-GEMM ProblemSizes must have 4 elements. So, for a ProblemType of C[ij] = Sum[k] A[ik]*B[jk], the ProblemSizes elements represent [SizeI, SizeJ, SizeK]. For each index, there are 5 ways of specifying the sizes of that index:
+Each step of the benchmark can override what problem sizes will be benchmarked. A ProblemSizes entry of type Range is a list whose length is the number of indices in the ProblemType. A GEMM ProblemSizes must have 3 elements while a batched-GEMM ProblemSizes must have 4 elements. So, for a ProblemType of C[ij] = Sum[k] A[ik]*B[jk], the ProblemSizes elements represent [SizeI, SizeJ, SizeK]. For each index, there are 5 ways of specifying the sizes of that index:
 
 1. [1968]
   - Benchmark only size 1968; n = 1.
@@ -77,26 +80,26 @@ Each step of the benchmark can override what problem sizes will be benchmarked. 
 Here are a few examples of valid ProblemSizes for 3D GEMMs:
 
 ```yaml
-ProblemSizes: [ [16, 128], [16, 128], [16, 128] ] # n = 512
-ProblemSizes: [ [16, 128], 0, 0] # n = 8
-ProblemSizes: [ [16, 16, 16, 5760], 0, [1024, 1024, 4096] ] # n = 108
+Range: [ [16, 128], [16, 128], [16, 128] ] # n = 512
+Range: [ [16, 128], 0, 0] # n = 8
+Range: [ [16, 16, 16, 5760], 0, [1024, 1024, 4096] ] # n = 108
 ```
 
 ### Benchmark Common Parameters
-During this first phase of benchmarking, we examine parameters which will be the same for all solutions for this ProblemType. During each step of benchmarking, there is only 1 winner. In the above example we are benchmarking the dictionary {WorkGroupShape: [ -1, 0, 1 ], ThreadTileShape: [ -1, 0, 1 ]}.; therefore, this benchmark steps generates 9 solution candidates, and the winner will be the fastest WorkGroupShape/ThreadTileShape combination. Assuming the winner is WGS=0, TTS=0, then all solutions for this ProblemType will have WGE=0 and TTS=0. Also, once a parameter has been determined, all subsequent benchmarking steps will use this determined parameter rather than pulling values from InitialSolutionParameters. Because the common parameters will apply to all kernels, they are typically the parameters which are compiler-dependent or hardware-dependent rather than being tile-dependent.
+During this first phase of benchmarking, we examine parameters which will be the same for all solutions for this ProblemType. During each step of benchmarking, there is only 1 winner. In the above example we are benchmarking the dictionary {EdgeType: [ Branch, ShiftPtr], PrefetchGlobalRead: [False, True]}.; therefore, this benchmark step generates 4 solution candidates, and the winner will be the fastest EdgeType/PrefetchGlobalRead combination. Assuming the winner is ET=SP and PGR=T, then all solutions for this ProblemType will have ET=SP and PGR=T. Also, once a parameter has been determined, all subsequent benchmarking steps will use this determined parameter rather than pulling values from InitialSolutionParameters. Because the common parameters will apply to all kernels, they are typically the parameters which are compiler-dependent or hardware-dependent rather than being tile-dependent.
 
 ### Fork Parameters
 If we continued to determine every parameter in the above manner, we'd end up with a single fastest solution for the specified ProblemSizes; we usually desire multiple different solutions with varying parameters which may be fastest for different groups of ProblemSizes. One simple example of this is small tiles sizes are fastest for small problem sizes, and large tiles are fastest for large tile sizes.
 
-Therefore, we allow "forking" parameters; this means keeping multiple winners after each benchmark steps. In the above example we fork {WorkGroupEdge: [8, 16], ThreadTileEdge: [2, 4, 8 ]}. This means that in subsequent benchmarking steps, rather than having one winning parameter, we'll have one winning parameter per fork permutation; we'll have 8 winners.
+Therefore, we allow "forking" parameters; this means keeping multiple winners after each benchmark steps. In the above example we fork {WorkGroup: [...], ThreadTile: [...]}. This means that in subsequent benchmarking steps, rather than having one winning parameter, we'll have one winning parameter per fork permutation; we'll have 9 winners.
 
 ### Benchmark Fork Parameters
-When we benchmark the fork parameters, we retain one winner per permutation. Therefore, we first determine the fastest NumLoadsCoalescedA for each of the WGE,TTE permutations, then we determine the fastest NumLoadsCoalescedB for each permutation.
+When we benchmark the fork parameters, we retain one winner per permutation. Therefore, we first determine the fastest NumLoadsCoalescedA for each of the WG,TT permutations, then we determine the fastest NumLoadsCoalescedB for each permutation.
 
 ### Join Parameters
 After determining fastest parameters for all the forked solution permutations, we have the option of reducing the number of winning solutions. When a parameter is listed in the JoinParameters section, that means that of the kept winning solutions, each will have a different value for that parameter. Listing more parameters to join results in more winners being kept, while having a JoinParameters section with no parameters listed results on only 1 fastest solution.
 
-In our example we join over the MacroTile (work-group x thread-tile). After forking tiles of 8*2=16, 8*4=32, 8*8=64, 16*2=32, 16*4=64 and 16*8=128 we had 8 solutions that we kept. After joining MacroTile, we'll only keep four: 16, 32, 64 and 128. The solution that are kept are based on their performance during the last BenchmarkForkParameters benchmark, or, if there weren't any, JoinParameters will conduct a benchmark of all solution candidates then choose the fastest.
+In our example we join over the MacroTile (work-group x thread-tile). After forking tiles, there were 9 solutions that we kept. After joining MacroTile, we'll only keep six: 16x256, 32x128, 64x64, 128x32 and 256x16. The solutions that are kept are based on their performance during the last BenchmarkForkParameters benchmark, or, if there weren't any, JoinParameters will conduct a benchmark of all solution candidates then choose the fastest.
 
 ### Benchmark Join Parameters
 After narrowing the list of fastest solutions through joining, you can continue to benchmark parameters, keeping one winning parameter per solution permutation.
