@@ -3,7 +3,7 @@ Tensile uses an incremental and "programmable" [[benchmarking protocol|Benchmark
 ## Example Benchmark config.yaml
 
 ```yaml
-Parameters:
+GlobalParameters:
   PrintLevel: 1
   ForceRedoBenchmarkProblems: False
   ForceRedoLibraryLogic: True
@@ -19,46 +19,48 @@ Parameters:
   MergeFiles: True
   PlatformIdx: 0
   DeviceIdx: 0
-  DataInitType: 0
+  DataInitTypeAB: 0
 
 BenchmarkProblems:
-  # sgemm NN
-  - ProblemType:
+  - # sgemm NN
+    - # ProblemType
       OperationType: GEMM
       DataType: s
       TransposeA: False
-      TransposeB: True
+      TransposeB: False
       UseBeta: True
       Batched: False
 
-    # keep benchmark as single list to make easier to modify in future
-    BenchmarkCommonParameters:
-      - ProblemSizes: [ [512], [512], [512] ]
-      - SplitU: [ 1 ]
-      - EdgeType: ["Branch"]
-        EdgeMultiKernel: [False]
-      - WorkGroupSchedule: [ 1 ]
-      - LoopDoWhile: [False]
-      - LoopTail: [True]
-      - WorkGroupShape: [ 0 ]
-      - ThreadTileShape: [ 0 ]
-    ForkParameters:
-      - WorkGroupEdge: [8, 16]
-      - ThreadTileEdge: [2, 4, 8 ]
-    BenchmarkForkParameters:
-      - NumLoadsCoalescedA: [ 1, 2, 3, 4, 6 ]
-      - NumLoadsCoalescedB: [ 1, 2, 3, 4, 6 ]
-      - LoopUnroll: [8, 16]
-    JoinParameters:
-      - MacroTile
-      - DepthU
-    BenchmarkJoinParameters:
-    BenchmarkFinalParameters:
-      - ProblemSizes: [ [16, 128], [16, 128], [256] ]
+    - # BenchmarkProblemSizeGroup
+      InitialSolutionParameters:
+      BenchmarkCommonParameters:
+        - ProblemSizes:
+          - Range: [ [5760], 0, 0 ]
+        - LoopDoWhile: [False]
+        - NumLoadsCoalescedA: [-1]
+        - NumLoadsCoalescedB: [1]
+        - WorkGroupMapping: [1]
+      ForkParameters:
+        - ThreadTile:
+          - [ 8, 8 ]
+          - [ 4, 8 ]
+          - [ 4, 4 ]
+        - WorkGroup:
+          - [  8, 16,  1 ]
+          - [ 16, 16,  1 ]
+        - LoopTail: [False, True]
+        - EdgeType: ["None", "Branch", "ShiftPtr"]
+        - DepthU: [ 8, 16]
+        - VectorWidth: [1, 2, 4]
+      BenchmarkForkParameters:
+      JoinParameters:
+        - MacroTile
+      BenchmarkJoinParameters:
+      BenchmarkFinalParameters:
+        - ProblemSizes:
+          - Range: [ [5760], 0, 0 ]
 
 LibraryLogic:
-  Dilation: 3
-  Threshold: 0.1
 
 LibraryClient:
 ```
@@ -70,10 +72,7 @@ Top level data structure whose keys are **Parameters**, **BenchmarkProblems**, *
  - **Parameters** contains a dictionary storing global parameters used for all parts of the benchmarking.
  - **BenchmarkProblems** contains a list of dictionaries representing the benchmarks to conduct; each element, i.e. dictionary, in the list is for benchmarking a single **ProblemType**. The keys for these dictionaries are **ProblemType**, **InitialSolutionParameters**, **BenchmarkCommonParameters**, **ForkParameters**, **BenchmarkForkParameters**, **JoinParameters**, **BenchmarkJoinParameters** and **BenchmarkFinalParameters**. See [[Benchmark Protocol|Benchmark-Protocol]] for more information on these steps.
  - **LibraryLogic** contains a dictionary storing parameters for analyzing the benchmark data and designing how the backend library will select which Solution for certain ProblemSizes.
-   - **Dilation:** Smooth the data; convert problem sizes mapping to S[1], S[1], S[4], S[1], S[1] to S[1], S[1], S[1], S[1]. Makes solution selection logic is simpler.
-   - **Threshold:** If S[1] has been faster than S[4] for previous problem sizes, than S[4] must be faster than S[1] by threshold before logic switches to it. Makes solution selection logic is simpler.
  - **LibraryClient** contains a dictionary storing parameters for actually creating the library and creating a client which calls into the library.
-   - N/A
 
 
 ## Global Parameters
@@ -93,7 +92,8 @@ Top level data structure whose keys are **Parameters**, **BenchmarkProblems**, *
  - **MergeFiles:**  False means write each solution and kernel to its own file.
  - **PlatformIdx:**  OpenCL platform id.
  - **DeviceIdx:**  OpenCL or HIP device id.
- - **DataInitType:**  Initialize validation data with 0=random, 1=1's, 2=serial.
+ - **DataInitType[AB,C]:**  Initialize validation data with 0=random, 1=1's, 2=serial.
+ - **KernelTime:** Use kernel time reported from runtime rather than api times from cpu clocks to compare kernel performance.
 
 The exhaustive list of global parameters and their defaults is stored in Common.py.
 
@@ -121,21 +121,20 @@ For OperationType=TensorContraction only (showing batched gemm NT: C[ijk] = Sum[
 ## Benchmark / Solution Parameters
  - **LoopDoWhile:** True=DoWhile loop, False=While or For loop
  - **LoopTail:** Additional loop with LoopUnroll=1.
- - **EdgeType:** Branch, Shift or None
- - **EdgeMultiKernel:** Enqueue multiple kernels; True not supported.
+ - **EdgeType:** Branch, ShiftPtr or None
  - **PadLDS:** Padding to add to LDS rows to avoid bank conflicts; usually 0 or 1.
- - **WorkGroupEdge:** Size of one edge of work-group, i.e., 8 means 8x8 work-group.
- - **WorkGroupShape:** -1=2*WGExWGE, 0=WGExWGE, 1=WGExWGE*2
- - **ThreadTileEdge:** Size of one edge of thread tile, i.e., 4 means 4x4 thread-tile.
- - **ThreadTileShape:** Same as WorkGroupShape
- - **SplitU:** Split up summation to create more concurrency; currently unsupported.
- - **Prefetch:** True means loop should prefetch data one iteration ahead.
+ - **WorkGroup:** [dim0, dim1, LocalSplitU]
+ - **ThreadTile:** [dim0, dim1]
+ - **GlobalSplitU:** Split up summation among work-group to create more concurrency.
+ - **PrefetchGlobalRead:** True means outer loop should prefetch global data one iteration ahead.
+ - **PrefetchLocalRead:** True means inner loop should prefetch lds data one iteration ahead.
  - **WorkGroupMapping:** In what order will work-groups compute C; affects cacheing.
  - **LoopUnroll:** How many iterations to unroll inner loop; helps loading coalesced memory.
  - **MacroTile:** Derrived from WorkGroup*ThreadTile.
  - **DepthU:** Derrived from LoopUnroll*SplitU.
- - **NumLoadsCoalescedA:** Number of loads from A in coalesced dimension.
- - **NumLoadsCoalescedB:** Number of loads from B in coalesced dimension.
+ - **NumLoadsCoalescedA,B:** Number of loads from A in coalesced dimension.
+ - **GlobalReadCoalesceGroupA,B:** True means adjacent threads map to adjacent global read elements (but, if transposing data then write to lds is scattered).
+ - **GlobalReadCoalesceVectorA,B:** True means vector components map to adjacent global read elements (but, if transposing data then write to lds is scattered).
 
 The exhaustive list of solution parameters and their defaults is stored in Common.py.
 
