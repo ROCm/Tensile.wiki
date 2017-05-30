@@ -41,18 +41,23 @@ BenchmarkProblems:
           - Range: [ [512], [512], [512] ]
         - EdgeType: ["Branch", "ShiftPtr"]
           PrefetchGlobalRead: [False, True]
+
       ForkParameters:
         - WorkGroup: [ [8, 32, 1], [16, 16, 1], [32, 8, 1] ]
           ThreadTile: [ [2, 8], [4, 4], [8, 2] ]
+
       BenchmarkForkParameters:
         - ProblemSizes:
           - Exact: [ 2880, 2880, 2880 ]
         - NumLoadsCoalescedA: [ 1, 2, 4, 8 ]
         - NumLoadsCoalescedB: [ 1, 2, 4, 8 ]
+
       JoinParameters:
         - MacroTile
+
       BenchmarkJoinParameters:
         - LoopUnroll: [8, 16]
+
       BenchmarkFinalParameters:
         - ProblemSizes:
           - Range: [ [16, 128], [16, 128], [256] ]
