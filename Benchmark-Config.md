@@ -121,25 +121,10 @@ For OperationType=TensorContraction only (showing batched gemm NT: C[ijk] = Sum[
  - **IndexAssignmentsB:** [1, 3, 2]
  - **NumDimensionsC:** 3.
 
-## Benchmark / Solution Parameters
- - **LoopDoWhile:** True=DoWhile loop, False=While or For loop
- - **LoopTail:** Additional loop with LoopUnroll=1.
- - **EdgeType:** Branch, ShiftPtr or None
- - **WorkGroup:** [dim0, dim1, LocalSplitU]
- - **ThreadTile:** [dim0, dim1]
- - **GlobalSplitU:** Split up summation among work-groups to create more concurrency. This option launches a kernel to handle the beta scaling, then a second kernel where the writes to global memory are atomic.
- - **PrefetchGlobalRead:** True means outer loop should prefetch global data one iteration ahead.
- - **PrefetchLocalRead:** True means inner loop should prefetch lds data one iteration ahead.
- - **WorkGroupMapping:** In what order will work-groups compute C; affects cacheing.
- - **LoopUnroll:** How many iterations to unroll inner loop; helps loading coalesced memory.
- - **MacroTile:** Derrived from WorkGroup*ThreadTile.
- - **DepthU:** Derrived from LoopUnroll*SplitU.
- - **NumLoadsCoalescedA,B:** Number of loads from A in coalesced dimension.
- - **GlobalReadCoalesceGroupA,B:** True means adjacent threads map to adjacent global read elements (but, if transposing data then write to lds is scattered).
- - **GlobalReadCoalesceVectorA,B:** True means vector components map to adjacent global read elements (but, if transposing data then write to lds is scattered).
- - **VectorWidth:** Thread tile elements are contiguous for faster memory accesses. For example VW=4 means a thread will read a float4 from memory rather than 4 non-contiguous floats.
+## Solution / Kernel Parameters
 
-The exhaustive list of solution parameters and their defaults is stored in Common.py.
+See: [[Kernel Parameters|Kernel-Parameters]].
+
 
 ## Defaults
 Because of the flexibility / complexity of the benchmarking process and, therefore, of the config.yaml files; Tensile has a default value for every parameter. If you neglect to put LoopUnroll anywhere in your benchmark, rather than crashing or complaining, Tensile will put the default LoopUnroll options into the default phase (common, fork, join...). This guarantees ease of use and more importantly backward compatibility; every time we add a new possible solution parameter, you don't necessarily need to update your configs; we'll have a default figured out for you.
