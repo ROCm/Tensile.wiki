@@ -7,7 +7,7 @@ Overview for creating a custom TensileLib backend library for your application:
 3. [[Run the benchmark|Benchmark-Protocol]] to produce a [[library logic.yaml|Library-Logic]] file. 
 4. Add the [[Tensile library|Tensile.lib]] to your application's CMake target. The Tensile library will be written, compiled and linked to your application at application-compile-time.
    - GPU kernels, written in [[HIP or OpenCL|Languages]].
-   - Solution classes which enqueue the [[kernels|Kernel-Architecture]].
+   - Solution classes which enqueue the [[kernels|Kernel-Parameters]].
    - [[APIs|Tensile.lib]] which call the fastest solution for a problem.
 
 ## Quick Example:
