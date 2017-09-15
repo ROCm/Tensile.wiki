@@ -10,4 +10,4 @@
   - Visual Studio 14 (2015). (VS 2012 may also be supported; c++11 should no longer be required by Tensile. Need to verify.)
   - GCC 4.8
 - For Tensile\_BACKEND = HIP
-  - ROCM 1.2
+  - ROCM 1.6
