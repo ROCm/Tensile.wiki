@@ -1,3 +1,24 @@
+# Solution / Kernel Parameters
+ - **LoopDoWhile:** True=DoWhile loop, False=While or For loop
+ - **LoopTail:** Additional loop with LoopUnroll=1.
+ - **EdgeType:** Branch, ShiftPtr or None
+ - **WorkGroup:** [dim0, dim1, LocalSplitU]
+ - **ThreadTile:** [dim0, dim1]
+ - **GlobalSplitU:** Split up summation among work-groups to create more concurrency. This option launches a kernel to handle the beta scaling, then a second kernel where the writes to global memory are atomic.
+ - **PrefetchGlobalRead:** True means outer loop should prefetch global data one iteration ahead.
+ - **PrefetchLocalRead:** True means inner loop should prefetch lds data one iteration ahead.
+ - **WorkGroupMapping:** In what order will work-groups compute C; affects cacheing.
+ - **LoopUnroll:** How many iterations to unroll inner loop; helps loading coalesced memory.
+ - **MacroTile:** Derrived from WorkGroup*ThreadTile.
+ - **DepthU:** Derrived from LoopUnroll*SplitU.
+ - **NumLoadsCoalescedA,B:** Number of loads from A in coalesced dimension.
+ - **GlobalReadCoalesceGroupA,B:** True means adjacent threads map to adjacent global read elements (but, if transposing data then write to lds is scattered).
+ - **GlobalReadCoalesceVectorA,B:** True means vector components map to adjacent global read elements (but, if transposing data then write to lds is scattered).
+ - **VectorWidth:** Thread tile elements are contiguous for faster memory accesses. For example VW=4 means a thread will read a float4 from memory rather than 4 non-contiguous floats.
+
+The exhaustive list of solution parameters and their defaults is stored in Common.py.
+
+
 # How N-Dimensional Tensor Contractions Are Mapped to Finite-Dimensional GPU Kernels
 
 For a traditional GEMM, the 2-dimensional output, C[i,j], is mapped to launching a 2-dimensional grid of work groups, each of which has a 2-dimensional grid of work items; one dimension belongs to i and one dimension belongs to j. The 1-dimensional summation is represented by a single loop within the kernel body.
