@@ -22,7 +22,7 @@ python ../repo/Tensile/Tensile.py ../repo/Tensile/Configs/sgemm_5760.yaml ./
 ```
 After a while of benchmarking, Tensile will print out the path to the client you can run.
 ```
-./4_LibraryClient/build/client (this will print out the usage message)
-./4_LibraryClient/build/client 0 5760 5760 5760 0
+./4_LibraryClient/build/client -h
+./4_LibraryClient/build/client --sizes 5760 5760 5760
 ```
 
