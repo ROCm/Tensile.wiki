@@ -18,6 +18,11 @@
 
 The exhaustive list of solution parameters and their defaults is stored in Common.py.
 
+# How Kernel Parameters Affect Performance
+
+The kernel parameters affect many aspects of performance. Changing a parameter may help address one performance bottleneck but worsen another. That is why searching through the parameter space is vital to discovering the fastest kernel for a given problem.
+
+[[/images/tensile_kernel_parameters_performance_interdependencies.png |How kernel parameters affect performance.]]
 
 # How N-Dimensional Tensor Contractions Are Mapped to Finite-Dimensional GPU Kernels
 
