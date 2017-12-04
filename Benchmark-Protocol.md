@@ -22,7 +22,7 @@ Tensile version 2 allows the user to manually interrupt the multiplicative serie
 
 ## Phases of Benchmark
 
-To make the Tensile's programability more manageable for the user and developer, the benchmarking protocol has been split up into several steps encoded in a [[config.yaml|Benchmark-Config]] file. The below sections reference the following config.yaml. Note that this config.yaml has been created to be a simple illustration and doesn't not represent an actual good benchmark protocol. See the configs included in the repository (/Tensile/Configs) for examples of good benchmarking configs.
+To make the Tensile's programability more manageable for the user and developer, the benchmarking protocol has been split up into several steps encoded in a [[config.yaml|Benchmark-Config]] file. The below sections reference the following config.yaml. Note that this config.yaml has been created to be a simple illustration and doesn't represent an actual good benchmark protocol. See the configs included in the repository (/Tensile/Configs) for examples of good benchmarking configs.
 
 ```
 BenchmarkProblems:
