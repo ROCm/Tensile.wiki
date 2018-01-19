@@ -18,7 +18,7 @@ cd Tensile
 git clone https://github.com/RadeonOpenCompute/Tensile.git repo
 mkdir build
 cd build
-python ../repo/Tensile/Tensile.py ../repo/Tensile/Configs/sgemm_5760.yaml ./
+python ../repo/Tensile/Tensile.py ../repo/Tensile/Configs/test_sgemm.yaml ./
 ```
 After a while of benchmarking, Tensile will print out the path to the client you can run.
 ```
