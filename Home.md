@@ -4,7 +4,17 @@ Overview for creating a custom TensileLib backend library for your application:
 
 1. [[Install|Installation]] Tensile (optional), or at least install the [[PyYAML dependency|Dependencies]] (mandatory).
 2. Create a [[benchmark config.yaml|Benchmark-Config-example]] file.
-3. [[Run the benchmark|Benchmark-Protocol]] to produce a [[library logic.yaml|Library-Logic]] file. 
+3. [[Run the benchmark|Benchmark-Protocol]]. After the benchmark is finished. Tensile will dump 4 directories: 
+1 & 2 is about benchmarking. 3 & 4 is the summarized results from a library (rocBLAS) viewpoints. 
+
+> 1_BenchmarkProblems: has all the problems and executables generated during benchmarking, where you can re-launch exe to reproduce results.
+
+> 2_BenchmarkData: has the raw performance results. 
+
+> 3_LibraryLogic: has optimal kernel configurations yaml file and winner.csv. Usually rocBLAS takes the yaml files from this folder.  
+
+> 4_LibraryClient: has a client exe, so you can launch from a library viewpoint.  
+
 4. Add the [[Tensile library|Tensile.lib]] to your application's CMake target. The Tensile library will be written, compiled and linked to your application at application-compile-time.
    - GPU kernels, written in [[HIP, OpenCL, or assembly |Languages]].
    - Solution classes which enqueue the [[kernels|Kernel-Parameters]].
