@@ -7,7 +7,7 @@ Overview for creating a custom TensileLib backend library for your application:
 3. [[Run the benchmark|Benchmark-Protocol]]. After the benchmark is finished. Tensile will dump 4 directories: 
 1 & 2 is about benchmarking. 3 & 4 is the summarized results from a library (rocBLAS) viewpoints. 
 
-> 1_BenchmarkProblems: has all the problems and executables generated during benchmarking, where you can re-launch exe to reproduce results.
+> 1_BenchmarkProblems: has all the problems descriptions and executables generated during benchmarking, where you can re-launch exe to reproduce results.
 
 > 2_BenchmarkData: has the raw performance results. 
 
