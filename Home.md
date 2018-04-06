@@ -5,7 +5,7 @@ Overview for creating a custom TensileLib backend library for your application :
 1. Install the [[PyYAML dependency|Dependencies]] (mandatory), ``git clone and cd Tensile ``
 2. Create a [[benchmark config.yaml|Benchmark-Config-example]] file in `./Tensile/Configs/`
 3. [[Run the benchmark|Benchmark-Protocol]]. After the benchmark is finished. Tensile will dump 4 directories: 
-1 & 2 is about benchmarking. 3 & 4 is the summarized results from a library (rocBLAS) viewpoints. 
+1 & 2 is about benchmarking. 3 & 4 is the summarized results from your library (like rocBLAS) viewpoints. 
 
 > 1_BenchmarkProblems: has all the problems descriptions and executables generated during benchmarking, where you can re-launch exe to reproduce results.
 
