@@ -1,6 +1,6 @@
 Tensile uses an incremental and "programmable" [[benchmarking protocol|Benchmark-Protocol]].
 
-## Example Benchmark config.yaml
+## Example Benchmark config.yaml as input file to Tensile
 
 ```yaml
 GlobalParameters:
