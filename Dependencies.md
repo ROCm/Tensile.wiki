@@ -1,13 +1,14 @@
 # CMake
 - CMake 2.8
 
-# Python
-- Python 2.7
-- PyYAML  (Can be installed via apt, apt-get, yum, pip...; module is typically named python-yaml, pyyaml or PyYAML.)
+# Python and YAML
+#### (One time only)
+* Ubuntu: `sudo apt install python2.7 python-yaml`
+* Fedora: `sudo dnf install python PyYAML`
 
 # Compilers
 - For Tensile\_BACKEND = OpenCL1.2
   - Visual Studio 14 (2015). (VS 2012 may also be supported; c++11 should no longer be required by Tensile. Need to verify.)
-  - GCC 4.8
+  - GCC 4.8 and above
 - For Tensile\_BACKEND = HIP
-  - ROCM 1.6
+  - Public ROCM 
