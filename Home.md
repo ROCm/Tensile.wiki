@@ -16,7 +16,7 @@ Overview for creating a custom TensileLib backend library for your application :
 > 4_LibraryClient: has a client exe, so you can launch from a library viewpoint.  
 
 4. Add the [[Tensile library|Tensile.lib]] to your application's CMake target. The Tensile library will be written, compiled and linked to your application at application-compile-time.
-   - GPU kernels, written in [[HIP, OpenCL, or assembly |Languages]].
+   - GPU kernels, written in [[HIP, OpenCL, or AMD GCN assembly |Languages]].
    - Solution classes which enqueue the [[kernels|Kernel-Parameters]].
    - [[APIs|Tensile.lib]] which call the fastest solution for a problem.
 
