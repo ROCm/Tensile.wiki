@@ -1,7 +1,16 @@
 # Example Problems
 
-- C\[i,j\] = Sum\[k\] A\[i,k\] * B\[k,j\] (GEMM; 2 free indices and 1 summation index)
-- C\[i,j,k\] = Sum\[l\] A\[i,l,k\] * B\[l,j,k\] (batched-GEMM; 2 free indices, 1 batched index and 1 summation index)
+- Standard GEMM has 4 variants (2 free indices (i, j) and 1 summation index l) 
+
+1. N(N:nontranspose)N:  C\[i,j\] = Sum\[l\] A\[i,l\] * B\[l,j\] 
+
+1. NT(T:transpose): C\[i,j\] = Sum\[l\] A\[i,l\] * B\[j, l\] 
+
+1. TN: C\[i,j\] = Sum\[l\] A\[l, i\] * B\[l,j\] 
+
+1. TT: C\[i,j\] = Sum\[l\] A\[l, i\] * B\[j, l\]
+
+- C\[i,j,k\] = Sum\[l\] A\[i,l,k\] * B\[l,j,k\] (batched-GEMM; 2 free indices, 1 batched index k and 1 summation index l)
 - C\[i,j\] = Sum\[k,l\] A\[i,k,l\] * B\[j,l,k\] (2D summation)
 - C\[i,j,k,l,m\] = Sum\[n\] A\[i,k,m,l,n\] * B\[j,k,l,n,m\] (GEMM with 3 batched indices)
 - C\[i,j,k,l,m\] = Sum\[n,o\] A\[i,k,m,o,n\] * B\[j,m,l,n,o\] (4 free indices, 2 summation indices and 1 batched index)
