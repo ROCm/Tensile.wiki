@@ -9,6 +9,6 @@ The device languages Tensile supports for the gpu kernels is
 
  - OpenCL&nbsp;1.2
  - HIP
- - Assembly
+ - AMD GCN Assembly
    - gfx803
    - gfx900
