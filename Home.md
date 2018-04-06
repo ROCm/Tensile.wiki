@@ -1,9 +1,9 @@
 A **tool** for creating a benchmark-driven backend library for GEMMs, GEMM-like problems (such as batched GEMM), N-dimensional tensor contractions, and anything else that multiplies two multi-dimensional objects together on a GPU.
 
-Overview for creating a custom TensileLib backend library for your application:
+Overview for creating a custom TensileLib backend library for your application :
 
-1. [[Install|Installation]] Tensile (optional), or at least install the [[PyYAML dependency|Dependencies]] (mandatory).
-2. Create a [[benchmark config.yaml|Benchmark-Config-example]] file.
+1. Install the [[PyYAML dependency|Dependencies]] (mandatory), ``git clone and cd Tensile ``
+2. Create a [[benchmark config.yaml|Benchmark-Config-example]] file in `./Tensile/Configs/`
 3. [[Run the benchmark|Benchmark-Protocol]]. After the benchmark is finished. Tensile will dump 4 directories: 
 1 & 2 is about benchmarking. 3 & 4 is the summarized results from a library (rocBLAS) viewpoints. 
 
