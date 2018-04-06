@@ -7,7 +7,9 @@ Tensile can be installed via:
   tensile config.yaml benchmark_path
   ```
 
-2. Download repo and install manually:
+
+2. Download repo and install manually: 
+(## OUT OF DATE )
 
   ```
   git clone https://github.com/RadeonOpenCompute/Tensile.git
@@ -16,7 +18,8 @@ Tensile can be installed via:
   tensile config.yaml benchmark_path
   ```
 
-3. Download repo and don't install; install [[PyYAML dependency|Dependencies]] manually and call python scripts manually:
+3. Download repo and don't install; install [[PyYAML dependency|Dependencies]] manually and call python scripts manually: 
+((## OUT OF DATE ))
 
   ```
   git clone https://github.com/RadeonOpenCompute/Tensile.git
