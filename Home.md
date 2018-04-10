@@ -11,7 +11,7 @@ Overview for creating a custom TensileLib backend library for your application :
 
 > 2_BenchmarkData: has the raw performance results. 
 
-> [[3_LibraryLogic|Dependencies]]: has optimal kernel configurations yaml file and winner.csv. Usually rocBLAS takes the yaml files from this folder.  
+> [[3_LibraryLogic|Library Logic]]: has optimal kernel configurations yaml file and winner.csv. Usually rocBLAS takes the yaml files from this folder.  
 
 > 4_LibraryClient: has a client exe, so you can launch from a library viewpoint.  
 
