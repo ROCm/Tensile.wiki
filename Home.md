@@ -32,7 +32,7 @@ python ../Tensile/Tensile.py ../Tensile/Configs/test_sgemm.yaml ./
 ```
 After a while of benchmarking, Tensile will print out the path to the client you can run.
 ```
-OUT OF DATED
+/* NOTICE: OUT OF DATED */
 ./4_LibraryClient/build/client -h
 ./4_LibraryClient/build/client --sizes 5760 5760 5760
 ```
