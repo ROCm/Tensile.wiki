@@ -2,7 +2,7 @@ Tensile is a **tool** for creating a benchmark-driven backend library for GEMMs,
 
 Overview for creating a custom TensileLib backend library for your application :
 
-1. Install the [[PyYAML dependency|Dependencies]] (mandatory), ``git clone and cd Tensile ``
+1. Install the [[PyYAML and cmake dependency|Dependencies]] (mandatory), ``git clone and cd Tensile ``
 2. Create a [[benchmark config.yaml|Benchmark-Config-example]] file in `./Tensile/Configs/`
 3. [[Run the benchmark|Benchmark-Protocol]]. After the benchmark is finished. Tensile will dump 4 directories: 
 1 & 2 is about benchmarking. 3 & 4 is the summarized results from your library (like rocBLAS) viewpoints. 
@@ -11,7 +11,7 @@ Overview for creating a custom TensileLib backend library for your application :
 
 > 2_BenchmarkData: has the raw performance results. 
 
-> [[3_LibraryLogic|Library Logic]]: has optimal kernel configurations yaml file and winner.csv. Usually rocBLAS takes the yaml files from this folder.  
+> [[3_LibraryLogic|Library Logic]]: has optimal kernel configurations yaml file and Winner*.csv. Usually rocBLAS takes the yaml files from this folder.  
 
 > 4_LibraryClient: has a client exe, so you can launch from a library viewpoint.  
 
@@ -20,20 +20,21 @@ Overview for creating a custom TensileLib backend library for your application :
    - Solution classes which enqueue the [[kernels|Kernel-Parameters]].
    - [[APIs|Tensile.lib]] which call the fastest solution for a problem.
 
-## Quick Example:
+## Quick Example (Ubuntu):
 ```
 sudo apt-get install python-yaml
 mkdir Tensile
 cd Tensile
-git clone https://github.com/RadeonOpenCompute/Tensile.git repo
+git clone https://github.com/ROCmSoftwarePlatform/Tensile repo
+cd repo
+git checkout master
 mkdir build
 cd build
 python ../Tensile/Tensile.py ../Tensile/Configs/test_sgemm.yaml ./
 ```
-After a while of benchmarking, Tensile will print out the path to the client you can run.
+After about 10 minutes of benchmarking, Tensile will print out the path to the client you can run.
 ```
-/* NOTICE: OUT OF DATED */
 ./4_LibraryClient/build/client -h
-./4_LibraryClient/build/client --sizes 5760 5760 5760
+./4_LibraryClient/build/client --sizes 5760 5760 1 5760
 ```
 
