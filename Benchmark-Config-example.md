@@ -29,13 +29,13 @@ BenchmarkProblems:
       TransposeA: False
       TransposeB: False
       UseBeta: True
-      Batched: False
+      Batched: True
 
     - # BenchmarkProblemSizeGroup
       InitialSolutionParameters:
       BenchmarkCommonParameters:
         - ProblemSizes:
-          - Range: [ [5760], 0, 0 ]
+          - Range: [ [5760], 0, [1], 0 ]
         - LoopDoWhile: [False]
         - NumLoadsCoalescedA: [-1]
         - NumLoadsCoalescedB: [1]
@@ -58,7 +58,7 @@ BenchmarkProblems:
       BenchmarkJoinParameters:
       BenchmarkFinalParameters:
         - ProblemSizes:
-          - Range: [ [5760], 0, 0 ]
+          - Range: [ [5760], 0, [1], 0 ]
 
 LibraryLogic:
 
@@ -113,8 +113,7 @@ For OperationType=GEMM only:
 
  - **TransposeA:** True or False.
  - **TransposeB:** True or False.
- - **Batched:** True or False.
-
+ - **Batched:** True (False has been deprecated).
 For OperationType=TensorContraction only (showing batched gemm NT: C[ijk] = Sum[l] A[ilk] * B[jlk])
 
  - **IndexAssignmentsA:** [0, 3, 2]
