@@ -29,6 +29,7 @@ BenchmarkProblems:
   - # sgemm
     - # Problem Type
       OperationType: GEMM
+      Batched: True
     - # Benchmark Size-Group
       InitialSolutionParameters:
         - WorkGroup: [ [ 16, 16, 1 ] ]
@@ -38,7 +39,7 @@ BenchmarkProblems:
 
       BenchmarkCommonParameters:
         - ProblemSizes:
-          - Range: [ [512], [512], [512] ]
+          - Range: [ [512], [512], [1], [512] ]
         - EdgeType: ["Branch", "ShiftPtr"]
           PrefetchGlobalRead: [False, True]
 
@@ -48,7 +49,7 @@ BenchmarkProblems:
 
       BenchmarkForkParameters:
         - ProblemSizes:
-          - Exact: [ 2880, 2880, 2880 ]
+          - Exact: [ 2880, 2880, 1, 2880 ]
         - NumLoadsCoalescedA: [ 1, 2, 4, 8 ]
         - NumLoadsCoalescedB: [ 1, 2, 4, 8 ]
 
@@ -60,7 +61,7 @@ BenchmarkProblems:
 
       BenchmarkFinalParameters:
         - ProblemSizes:
-          - Range: [ [16, 128], [16, 128], [256] ]
+          - Range: [ [16, 128], [16, 128], [1], [256] ]
 ```
 
 ### Initial Solution Parameters
@@ -82,12 +83,12 @@ Each step of the benchmark can override what problem sizes will be benchmarked. 
 5. 0
   - The size of this index is just whatever size index 0 is. For a 3-dimensional ProblemType, this allows benchmarking only a 2-dimensional or 1-dimensional slice of problem sizes.
 
-Here are a few examples of valid ProblemSizes for 3D GEMMs:
+Here are a few examples of valid ProblemSizes for 3D (Batched) GEMMs:
 
 ```yaml
-Range: [ [16, 128], [16, 128], [16, 128] ] # n = 512
-Range: [ [16, 128], 0, 0] # n = 8
-Range: [ [16, 16, 16, 5760], 0, [1024, 1024, 4096] ] # n = 108
+Range: [ [16, 128], [16, 128], [1], [16, 128] ] # n = 512
+Range: [ [16, 128], 0, [1], 0] # n = 8
+Range: [ [16, 16, 16, 5760], 0, [1], [1024, 1024, 4096] ] # n = 108
 ```
 
 ### Benchmark Common Parameters
