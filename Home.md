@@ -30,7 +30,7 @@ cd repo
 git checkout master
 mkdir build
 cd build
-python ../Tensile/Tensile.py ../Tensile/Configs/test_sgemm.yaml ./
+python3 ../Tensile/bin/Tensile ../Tensile/Configs/rocblas_sgemm_asm_only.yaml ./
 ```
 After about 10 minutes of benchmarking, Tensile will print out the path to the client you can run.
 ```
