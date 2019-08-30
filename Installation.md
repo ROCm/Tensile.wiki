@@ -4,7 +4,7 @@ Tensile can be installed via:
 
   ```
   git clone https://github.com/ROCmSoftwarePlatform/Tensile.git
-  python Tensile/Tensile/Tensile.py your_custom_config.yaml your_benchmark_path
+  python3 Tensile/bin/Tensile your_custom_config.yaml your_benchmark_path
   ```
 
 2. Install develop branch directly from repo using pip:
