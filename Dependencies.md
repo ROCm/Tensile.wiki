@@ -1,9 +1,9 @@
 # CMake
-- CMake 2.8
+- CMake 3.5
 
 # Python and YAML
 #### (One time only)
-* Ubuntu: `sudo apt install python2.7 python-yaml`
+* Ubuntu: `sudo apt install python3 python-yaml`
 * CentOS: `sudo yum install python PyYAML`
 * Fedora: `sudo dnf install python PyYAML`
 
