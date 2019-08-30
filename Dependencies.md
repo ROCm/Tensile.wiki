@@ -4,8 +4,8 @@
 # Python and YAML
 #### (One time only)
 * Ubuntu: `sudo apt install python3 python-yaml`
-* CentOS: `sudo yum install python PyYAML`
-* Fedora: `sudo dnf install python PyYAML`
+* CentOS: `sudo yum install python3 PyYAML`
+* Fedora: `sudo dnf install python3 PyYAML`
 
 # Compilers
 - For Tensile\_BACKEND = OpenCL1.2 _(untested)_
