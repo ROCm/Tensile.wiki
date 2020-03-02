@@ -13,13 +13,13 @@ We'd love your help, but...
 
 ## Lint
 
-Python scripts can be run through a linting program using tox (tested on python 3.5):
+Python scripts can be run through a linting program using tox (needs tox 3.14.5 and python 3.5 or newer):
 
 ```bash
 tox -v --workdir /tmp/.tensile-tox -e lint
 ```
 
-Or by running pyflakes directly from the repo's root directory:
+Or by running pyflakes (version 2.1.1 or newer) directly from the repo's root directory:
 
 ```bash
 pyflakes ./Tensile
@@ -47,7 +47,7 @@ For more info on running unit tests, like filtering or repeating test cases, see
 
 ## Kernel Tests
 
-Kernel tests are built in pytest, and require the filelock package. A tox.ini file is provided to help run tests in a python 3.5 environment:
+Kernel tests are built in pytest, and require the filelock package. A tox.ini file is provided to help setup and run tests (needs tox 3.14.5 and python 3.5 or newer):
 
 ```bash
 tox -v --workdir <Path to temp directory> -e py35 -- ./Tensile/Tests -m <Test marks to run>
