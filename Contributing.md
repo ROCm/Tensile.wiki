@@ -58,3 +58,5 @@ Alternatively, you can install pytest and filelock and run the tests directly:
 ```bash
 py.test Tensile/Tests/ -m <Test marks to run> -n <Number of test processes> -v
 ```
+
+Marks let you filter the tests you want to run. Omitting the parameter will run all available tests. Typically you can use the marks _unit_, _pre_checkin_, or _extended_ to run the corresponding category of tests. Other marks are available to further narrow down a set of tests; for a full list, see pytest.ini in the main Tensile directory.
