@@ -38,3 +38,123 @@ DU represents the summation index with the shortest combined stride (stride in A
 
 # GPU Kernel Dimension
 OpenCL allows for 3-dimensional grid of work-groups, and each work-group can be a 3-dimensional grid of work-items. Tensile assigns D0 to be dimension-0 of the work-group and work-item grid; it assigns D1 to be dimension-1 of the work-group and work-item grids. All other free or batch dimensions are flattened down into the final dimension-2 of the work-group and work-item grids. Withing the GPU kernel, dimensions-2 is reconstituted back into whatever dimensions it represents.
+
+# Kernel Names
+Kernel names contain abbreviations of relevant parameters along with their value. A kernel name might look something like the following:
+
+```
+Cijk_Ailk_Bjlk_SB_MT64x256x16_<PARAMETERS>
+```
+
+The first part (C***_A***_B***) indicates the type of operation the kernel performs. This example is a GEMM.
+
+Next, is the data type supported by the kernel. In the example, S indicates single precision floating point numbers. B indicates the kernel can use beta values. The table below lists supported data types and their corresponding code name:
+
+| Code | Type |
+|------|------|
+| S    | Single-precision float |
+| D    | Double-precision float |
+| C    | Single-precision complex float |
+| Z    | Double-precision complex float |
+| H    | Half-precision float |
+| 4xi8 | 4 x 8-bit integer |
+| I    | 32-bit integer |
+| B    | Bfloat16 |
+
+MT stands for macro tile. In the example, the macro tile is 64x256. The third number listed with macro tile (16 in the example) is the unroll depth, specified by the **DepthU** parameter.
+
+After these standard name segments comes an alphabetized list of abbreviations of relevant kernel parameters. The table below lists parameters, their kernel name abbreviations, and their default values to help interpret the meaning of a kernel name:
+
+| Code | Parameter | Default |
+|------|-----------|---------|
+| APM | AggressivePerfMode | 1 |
+| AF0EM | AssertFree0ElementMultiple | 1 |
+| AF1EM | AssertFree1ElementMultiple | 1 |
+| AMAS | AssertMinApproxSize | -1 |
+| ASE | AssertSizeEqual | {} |
+| ASAE | AssertStrideAEqual | {} |
+| ASBE | AssertStrideBEqual | {} |
+| ASEM | AssertSummationElementMultiple | 1 |
+| BL | BufferLoad | True |
+| BS | BufferStore | True |
+| CDO | CheckDimOverflow | 0 |
+| CTDA | CheckTensorDimAsserts | False |
+| DU | DepthU | -1 |
+| DTL | DirectToLds | False |
+| DAF | DisableAtomicFail | 0 |
+| DKP | DisableKernelPieces | 0 |
+| ET | EdgeType | Branch |
+| EPS | ExpandPointerSwap | True |
+| FL | FractionalLoad | 0 |
+| GR2A | GlobalRead2A | True |
+| GR2B | GlobalRead2B | True |
+| GRCGA | GlobalReadCoalesceGroupA | True |
+| GRCGB | GlobalReadCoalesceGroupB | True |
+| GRCVA | GlobalReadCoalesceVectorA | True |
+| GRCVB | GlobalReadCoalesceVectorB | True |
+| GRVW | GlobalReadVectorWidth | -1 |
+| GSU | GlobalSplitU | 1 |
+| GSUSARR | GlobalSplitUSummationAssignmentRoundRobin | True |
+| GSUWGMRR | GlobalSplitUWorkGroupMappingRoundRobin | False |
+| ISA | ISA | |
+| IU | InnerUnroll | 1 |
+| IA | InterleaveAlpha | 0 |
+| KL | KernelLanguage | Source |
+| LEL | LdcEqualsLdd | True |
+| LBSPP | LdsBlockSizePerPad | -1 |
+| LPA | LdsPadA | 0 |
+| LPB | LdsPadB | 0 |
+| LDL | LocalDotLayout | 1 |
+| LR2A | LocalRead2A | True |
+| LR2B | LocalRead2B | True |
+| LW2A | LocalWrite2A | True |
+| LW2B | LocalWrite2B | True |
+| LDW | LoopDoWhile | False |
+| LT | LoopTail | True |
+| MT | MacroTile | |
+| MTSM | MacroTileShapeMax | 64 |
+| MTSM | MacroTileShapeMin | 1 |
+| MDA | MagicDivAlg | 2 |
+| MI | MatrixInstruction | [] |
+| MO | MaxOccupancy | 40 |
+| MVN | MaxVgprNumber | 256 |
+| MVN | MinVgprNumber | 0 |
+| NTA | NonTemporalA | 0 |
+| NTB | NonTemporalB | 0 |
+| NTC | NonTemporalC | 0 |
+| NLCA | NumLoadsCoalescedA | 1 |
+| NLCB | NumLoadsCoalescedB | 1 |
+| ONLL | OptNoLoadLoop | 1 |
+| PBD | PackBatchDims | 0 |
+| PFD | PackFreeDims | 1 |
+| PG | PackGranularity | 2 |
+| PSD | PackSummationDims | 0 |
+| PSL | PerformanceSyncLocation | -1 |
+| PWC | PerformanceWaitCount | -1 |
+| PWL | PerformanceWaitLocation | -1 |
+| PK | PersistentKernel | 0 |
+| PAP | PrefetchAcrossPersistent | 0 |
+| PGR | PrefetchGlobalRead | True |
+| PLR | PrefetchLocalRead | 1 |
+| RK | ReplacementKernel | False |
+| SGR | ScheduleGlobalRead | 1 |
+| SIA | ScheduleIterAlg | 1 |
+| SLW | ScheduleLocalWrite | 1 |
+| SU | StaggerU | 32 |
+| SUM | StaggerUMapping | 0 |
+| SUS | StaggerUStride | 256 |
+| SVW | StoreVectorWidth | -1 |
+| SNLL | SuppressNoLoadLoop | False |
+| TT | ThreadTile | [4, 4] |
+| TLDS | TransposeLDS | 0 |
+| UIIDU | UnrollIncIsDepthU | 0 |
+| UMF | UnrollMemFence | False |
+| U64SL | Use64bShadowLimit | 1 |
+| UIOFGRO | UseInstOffsetForGRO | 0 |
+| USFGRO | UseSgprForGRO | -1 |
+| VAW | VectorAtomicWidth | -1 |
+| VS | VectorStore | True |
+| VW | VectorWidth | -1 |
+| WG | WorkGroup | [16, 16, 1] |
+| WGM | WorkGroupMapping | 8 |
+| WGMT | WorkGroupMappingType | B |
