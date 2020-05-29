@@ -16,13 +16,13 @@ We'd love your help, but...
 Python scripts can be run through a linting program using tox (needs tox 3.14.5 and python 3.5 or newer):
 
 ```bash
-tox -v --workdir /tmp/.tensile-tox -e lint
+tox -e lint
 ```
 
-Or by running pyflakes (version 2.1.1 or newer) directly from the repo's root directory:
+Or by running flake8 directly from the repo's root directory:
 
 ```bash
-pyflakes ./Tensile
+flake8 ./Tensile
 ```
 
 ## Client Tests
