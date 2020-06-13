@@ -22,7 +22,7 @@ Overview for creating a custom TensileLib backend library for your application :
 
 ## Quick Example (Ubuntu):
 ```
-sudo apt-get install python-yaml
+sudo apt-get install python3-yaml
 mkdir Tensile
 cd Tensile
 git clone https://github.com/ROCmSoftwarePlatform/Tensile repo
@@ -30,11 +30,13 @@ cd repo
 git checkout master
 mkdir build
 cd build
-python3 ../Tensile/bin/Tensile ../Tensile/Configs/rocblas_sgemm_asm_only.yaml ./
+../Tensile/bin/Tensile ../Tensile/Configs/rocblas_sgemm_asm_only.yaml ./
 ```
-After about 10 minutes of benchmarking, Tensile will print out the path to the client you can run.
+After about 10 minutes of benchmarking, Tensile will output a yaml file. This file contains the results of the winning kernels in the 3_LibraryLogic directory. 
+Spreadsheets with the Benchmark Data for all kernels are available in the 2_BenchmarkData directory. 
+To use the client, do the following:
 ```
-./4_LibraryClient/build/client -h
-./4_LibraryClient/build/client --sizes 5760 5760 1 5760
+./0_Build/client/tensile_client -h
+./0_Build/client/tensile_client --problem-size=5760,5760,1,5760 --library-file=path/to/TensileLibrary.yaml --code-object=path/to/*hsaco --code-object=path/to/*TensileLibrary.co --problem-identifier=Cijk_Ailk_Bjlk 
 ```
 
