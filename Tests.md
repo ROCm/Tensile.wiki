@@ -1,7 +1,7 @@
 Tensile offers multiple test suites- Host Library Tests, and Unit Tests. There's also support for linting and format checking.
 
 ## Required Dependencies
-To build and run the tests, you need to install googletest (libgtest-dev), tox, python3-setuptools, python3-yaml, python3-pytest, llvm (>=6.0, e.g. llvm-6.0-dev), boost (>=1.53, e.g. libboost-program-options-dev), OpenMP (libomp-dev), python3-pip, wheel, and pyyaml
+To build and run the tests, you need to install googletest (libgtest-dev), tox, python3-setuptools, python3-yaml, python3-pytest
 
 ## Linting and Format Checking
 Format checking is done via a pre-commit Perl script available in .githooks/pre-commit. 
