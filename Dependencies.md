@@ -3,13 +3,9 @@
 
 # Python and YAML
 #### (One time only)
-* Ubuntu: `sudo apt install python3 python-yaml`
-* CentOS: `sudo yum install python3 PyYAML`
-* Fedora: `sudo dnf install python3 PyYAML`
+* Ubuntu: `sudo apt install python3 python3-yaml llvm-6.0-dev libomp-dev`
 
 # Compilers
-- For Tensile\_BACKEND = OpenCL1.2 _(untested)_
-  - Visual Studio 14 (2015). (VS 2012 may also be supported; c++11 should no longer be required by Tensile. Need to verify.)
-  - GCC 4.8 and above
-- For Tensile\_BACKEND = HIP
+- For Tensile\_BACKEND = HIP (hcc and hip-clang both supported)
   - Public ROCm
+- Untested OpenCL1.2 support
