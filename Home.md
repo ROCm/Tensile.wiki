@@ -2,7 +2,7 @@ Tensile is a **tool** for creating a benchmark-driven backend library for GEMMs,
 
 Overview for creating a custom TensileLib backend library for your application :
 
-1. Install the [[PyYAML and cmake dependency|Dependencies]] (mandatory), ``git clone and cd Tensile ``
+1. Install the [[PyYAML, CMake, OpenMP, MessagePack, and other dependencies|Dependencies]] (mandatory), ``git clone and cd Tensile ``
 2. Create a [[benchmark config.yaml|Benchmark-Config-example]] file in `./Tensile/Configs/`
 3. [[Run the benchmark|Benchmark-Protocol]]. After the benchmark is finished. Tensile will dump 4 directories: 
 1 & 2 is about benchmarking. 3 & 4 is the summarized results from your library (like rocBLAS) viewpoints. 
@@ -24,7 +24,7 @@ Overview for creating a custom TensileLib backend library for your application :
 
 ## Quick Example (Ubuntu):
 ```
-sudo apt-get install python3-yaml
+sudo apt-get install python3 python3-yaml libomp-dev libboost-program-options-dev libmsgpack-dev libmsgpackc
 mkdir Tensile
 cd Tensile
 git clone https://github.com/ROCmSoftwarePlatform/Tensile repo
