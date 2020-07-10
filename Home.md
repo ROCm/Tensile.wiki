@@ -24,7 +24,7 @@ Overview for creating a custom TensileLib backend library for your application :
 
 ## Quick Example (Ubuntu):
 ```
-sudo apt-get install python3 python3-yaml libomp-dev libboost-program-options-dev libmsgpack-dev
+sudo apt-get install python3 python3-yaml libomp-dev libboost-program-options-dev libmsgpack-dev llvm-6.0-dev
 mkdir Tensile
 cd Tensile
 git clone https://github.com/ROCmSoftwarePlatform/Tensile repo
