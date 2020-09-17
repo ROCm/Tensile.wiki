@@ -78,6 +78,87 @@ The problem predicate layer is more targeted around specific problem properties.
 ### Size and speed
 Next, problem sizes are matched based on minimum euclidean distance. Benchmarking is not done for every size imaginable so we must match the closest possible size. At this point we may have a small pool of kernels that can correctly solve the problem and have been previously used to solve a problem of similar size. Based on what we know of the benchmarking, the kernel with the highest speed is selected to ultimately solve the problem.
 
+### IRL
+Let's see a REAL example of a TensileLibrary.yaml file looks like:
+
+    ---
+    library:
+      rows:
+      - library:
+          map:
+            Contraction_l_Alik_Bjlk_Cijk_Dijk:            <-- Operation
+              rows:
+              - library:
+                  distance: Euclidean                     <-- Distance measure by Euclidean method
+                  properties:
+                  - {index: 0, type: FreeSizeA}           <-- Distance properties measured
+                  - {index: 0, type: FreeSizeB}    
+                  - {index: 0, type: BoundSize}
+                  table:
+                  - key: [1, 1, 1]                        <-- Benchmarked distance
+                    speed: 0.00013586956220247663         <-- Benchmarked speed
+                    value: {index: 53, type: Single}      <-- Solution is index 53!
+                  
+                   ... thousands more benchmark key-pairs
+ 
+                  type: Matching                          <-- Matching table ^
+                predicate:
+                  type: And
+                  value:
+                  - type: TypesEqual                      
+                    value: [Half, Half, Float, Float]
+                  - {type: HighPrecisionAccumulate, value: true}
+              type: Problem
+          property: {type: OperationIdentifier}
+          type: ProblemMap
+        predicate:
+          type: AMDGPU                                    <-- gfx900 predicate
+          value: {type: Processor, value: gfx900}
+     type: Hardware
+    solutions:                                            <-- Begins the solution table
+    - debugKernel: false                                      
+      hardwarePredicate: {type: TruePred}
+      ideals: {}
+      index: 0                                            <-- Solution ID
+      info: {1LDSBuffer: '0', AggressivePerfMode: '1', ... lots more
+      }
+      name: Cijk_Alik_Bjlk_HSBH_MT16x16x8_SE_AF0EM2_AMAS3_ASEM2_EPS1_GRVW2_ISA900_K1_KLA_LRVW2_PGR1_PLR1_TT2_2_VW2_WG8_8_1_WGM1
+      problemPredicate:                                       <-- Problem predicate: types must match + HPA + others
+        type: And
+        value:
+        - {index: -1, type: BoundSizeMultiple, value: 2}
+        - {index: 0, type: FreeSizeAMultiple, value: 2}
+        - {type: OperationIdentifierEqual, value: Contraction_l_Alik_Bjlk_Cijk_Dijk}
+        - type: TypesEqual
+          value: [Half, Half, Float, Float]
+        - {type: HighPrecisionAccumulate, value: true}
+        ...
+      problemType: {aType: Half, bType: Half, cType: Float, dType: Float, highPrecisionAccumulate: true,  <-- Problem that kernel can solve
+        operationIdentifier: Contraction_l_Alik_Bjlk_Cijk_Dijk, useBeta: true, useInitialStridesAB: false,
+        useInitialStridesCD: false}
+      sizeMapping:                                             <-- Begin kernel sizing and properties meta-data 
+        depthU: 8
+        globalAccumulation: false
+        globalSplitU: 1
+        macroTile: [16, 16, 1]
+      
+    ... Many more properties
+    
+    - debugKernel: false                                       <-- Next kernel, and so on. 
+       hardwarePredicate: {type: TruePred}
+       ideals: {}
+       index: 1
+
+
+
+    ... Many more, hundreds of solutions
+
+
+    ...EOF
+
+Due to the .yaml indenting and structure, it is a bit difficult to understand the hierarchy just from looking at the file itself, so this is why the real example wasn't covered until now. This file is however parsed and organized in memory to implement the hierarchy structure previously discussed.
+   
+
 ## Code Object Libraries
 Kernels are compiled into shared object libraries. These are identified by their file extensions .co/.hsaco. The only difference between them is that .co libs are ASM kernels and .hsaco libs are SOURCE kernels. Same ABI, same format.
 
