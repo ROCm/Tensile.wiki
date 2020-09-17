@@ -136,7 +136,7 @@ Let's see a REAL example of a TensileLibrary.yaml file looks like:
       problemType: {aType: Half, bType: Half, cType: Float, dType: Float, highPrecisionAccumulate: true,  <-- Problem that kernel can solve
         operationIdentifier: Contraction_l_Alik_Bjlk_Cijk_Dijk, useBeta: true, useInitialStridesAB: false,
         useInitialStridesCD: false}
-      sizeMapping:                                             <-- Begin kernel sizing and properties meta-data 
+      sizeMapping:                                             <-- Begin kernel properties meta-data 
         depthU: 8
         globalAccumulation: false
         globalSplitU: 1
@@ -144,7 +144,7 @@ Let's see a REAL example of a TensileLibrary.yaml file looks like:
       
     ... Many more properties
     
-    - debugKernel: false                                       <-- Next kernel, and so on. 
+    - debugKernel: false                                       <-- Next solution, and so on. 
        hardwarePredicate: {type: TruePred}
        ideals: {}
        index: 1
@@ -156,9 +156,8 @@ Let's see a REAL example of a TensileLibrary.yaml file looks like:
 
     ...EOF
 
-Due to the .yaml indenting and structure, it is a bit difficult to understand the hierarchy just from looking at the file itself, so this is why the real example wasn't covered until now. This file is however parsed and organized in memory to implement the hierarchy structure previously discussed.
+Due to the .yaml indenting and structure, it is a bit difficult to understand the hierarchy just from looking at the file itself; this is why the real example wasn't covered until now. This file is however parsed and organized in memory to implement the hierarchy structure previously discussed.
    
-
 ## Code Object Libraries
 Kernels are compiled into shared object libraries. These are identified by their file extensions .co/.hsaco. The only difference between them is that .co libs are ASM kernels and .hsaco libs are SOURCE kernels. Same ABI, same format.
 
