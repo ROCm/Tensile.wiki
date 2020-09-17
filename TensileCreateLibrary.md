@@ -10,7 +10,11 @@
 ## Rationale
 Every problem that can be solved with a generalized algorithm can be customized based on the application. In this case, we are solving problems on AMDGPUs which are highly configurable and can get things done in many ways. We have many choices of distributing workload, hardware resources, vector parallelization or unrolling loops just to name a few. How do we know which are the best choices, guaranteeing correct results with the best performance?
 
-One way that we can deal with this is by considering parameterized benchmarks. We choose parameters and problem sizes that we are interested in, and try different combinations of these values to gain insight on their effects of correctness and performance. Once validated for correctness and show relative performance advantages, each of these combinations is considered a valid 'solution' to the problem.
+One way that we can deal with this is by considering parameterized benchmarks. We choose parameters and problem sizes that we are interested in, and try different combinations of these values to gain insight on their effects of correctness and performance. Once validated for correctness and show relative performance advantages, each of these combinations is considered a valid 'solution' to the problem. 
+
+More on problem nomenclature [here.](https://github.com/ROCmSoftwarePlatform/Tensile/wiki/Problem-Nomenclature)
+
+More on kernel parameters [here.](https://github.com/ROCmSoftwarePlatform/Tensile/wiki/Kernel-Parameters)
 
 In a GEMM context, each solution will generate a unique kernel whose code implements the GEMM algorithm, specialized by fixed parameters. For example, a solution with parameter ThreadTile: [4, 8] will generate a kernel who will solve the GEMM problem in a slightly different way than a kernel whose solution whose parameter is ThreadTile: [8, 16]. Both can achieve the same numerical results, but one may perform better than the other in certain circumstances.
 
@@ -63,7 +67,7 @@ Predicates are used to implement hierarchical searches. At each level of the hie
 
 
 ### Hardware layer
-This top level of the hierarchy requires the fewest comparisons as there are a limited amount of supported hardware available. At run time, we can only run kernels built for the hardware installed on the host machine. These are classified by 'gfx' architecture values.
+This top level of the hierarchy requires the fewest comparisons as there are a limited amount of supported hardware available. At run time, we can only run kernels built for the hardware installed on the host machine. These are classified by 'gfx' architecture values. See [here] for supported architectures.(https://github.com/ROCmSoftwarePlatform/Tensile/wiki/Languages)
 
 ### Operation layer
 The operation layer uses a coarse operation classification predicates. This includes things like GEMM TN and input types. There are a few more comparisons at this level.
