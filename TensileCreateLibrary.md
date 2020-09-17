@@ -3,7 +3,9 @@
 
 **Library Logic:** One or more .yaml files containing benchmarking output results (usually one per gfx architecture, per benchmark problem). They consist of kernel meta-data and mappings to problems that it can solve, and performance data at particular sizes.
 
-**Solution** Solutions are basically a parameterized representations of a kernels intended to solve a specific problem. In the case we are solving a GEMM type of problem, a solution will encapsulate a set of fixed parameters that are applied to a generalized GEMM algorithm. 
+**Solution:** Solutions are basically a parameterized representations of a kernels intended to solve a specific problem. In the case we are solving a GEMM type of problem, a solution will encapsulate a set of fixed parameters that are applied to a generalized GEMM algorithm. 
+
+**Predicate:** A predicate is basically a test to either affirm or negate a condition.
 
 ## Rationale
 Every problem that can be solved with a generalized algorithm can be customized based on the application. In this case, we are solving problems on AMDGPUs which are highly configurable and can get things done in many ways. We have many choices of distributing workload, hardware resources, vector parallelization or unrolling loops just to name a few. How do we know which are the best choices, guaranteeing correct results with the best performance?
@@ -27,9 +29,74 @@ Components from TensileCreateLibrary are used in a few different steps of the be
 9. Optimal solutions are then read from all Logic File outputs.
 10. Kernel libraries are generated from the solutions and their meta-data combined into a master solution library (TensileLibrary.dat)
 
-The final kernel libraries and master solution library can then be loaded any client using the Tensile API. Tensile API will map user defined problems to specific kernels that are optimally suited to get the job done.
+The final kernel libraries and master solution library can then be loaded by a client using the Tensile API. Tensile API will map user defined problems to specific kernels that are optimally suited to get the job done.
 
-Where does TensileCreateLibrary come in? TensileCreateLibrary contains components that are suitable for processing solution metadata to generate kernel sources, assemble/compile them, and link them into code object libraries. It is also suitable for combining and managing solution meta-data and their mappings to problems.
+Where does TensileCreateLibrary come in? TensileCreateLibrary contains components that are suitable for processing solution metadata to generate kernel sources, assemble/compile them, and link them into code object libraries. It is also suitable for combining and managing solution meta-data and their problem mappings. 
+
+TensileCreateLibrary is mainly used to aggregate a given set of solutions into a master solution library and to generate and bundle associated kernels into code object libraries. The outputs are specifically the master solution library (TensileLibrary.dat) and the code object libraries (.co/.hsaco).
+
+## Master Solution Library
+Now that we have an aggregate of solutions and their kernels, how are solutions solutions selected and kernels executed at run time? To see how this works, we need to know a little bit more about the structure of the Master Solution Library. It is inefficient to check EVERY solution for suitability, so they are organized in a hierarchical structure to drastically reduce search time.
+
+### Predicate Hierarchy
+Predicates are used to implement hierarchical searches. At each level of the hierarchy, the predicates must be asserted before moving to the next level.
+
+                                     |HW = 'gfx900'|                                |HW = 'gfx906'|
+
+                                 /                      \                              /   ...  \
+
+                         |Op = 'GEMM TT', T=s|            |Op = 'GEMM TN', T=d|            ...
+
+                           /         \                           / ... \                   ...
+
+         |Prob = StrideA==N |       | Prob = StrideB==N |          ...                     ...
+
+               /             \              / ... \                ...                     ...
+
+     |Sz = MxNxK, Spd=10000 | | Sz = 2Nx5NxK , Spd = 12000|        ...                     ...
+
+             |                            |
+
+           Solution 0                   Solution 1
+
+
+### Hardware layer
+This top level of the hierarchy requires the fewest comparisons as there are a limited amount of supported hardware available. At run time, we can only run kernels built for the hardware installed on the host machine. These are classified by 'gfx' architecture values.
+
+### Operation layer
+The operation layer uses a coarse operation classification predicates. This includes things like GEMM TN and input types. There are a few more comparisons at this level.
+
+### Problem layer
+The problem predicate layer is more targeted around specific problem properties. For example, a solution may only provide correct results if StrideA=X or StrideB=Y. If deterministic results are required, then we must ensure GSU <= 1. These are more fine grained details, usually about correctness.
+
+### Size and speed
+Next, problem sizes are matched based on minimum euclidean distance. Benchmarking is not done for every size imaginable so we must match the closest possible size. At this point we may have a small pool of kernels that can correctly solve the problem and have been previously used to solve a problem of similar size. Based on what we know of the benchmarking, the kernel with the highest speed is selected to ultimately solve the problem.
+
+## Code Object Libraries
+Kernels are compiled into shared object libraries. These are identified by their file extensions .co/.hsaco. The only difference between them is that .co libs are ASM kernels and .hsaco libs are SOURCE kernels. Same ABI, same format.
+
+### ASM Kernels
+Solutions that have the KernelLanguage: Assembly property use the KernelWriterAssembly object to generate the actual kernel code. This object has the very complicated task of translating all of the solution properties, or meta-data, into a sequence of code modules that are eventually rendered into a string of targeted asm code and saved to file as assembly. The ISA property determines the target graphics architecture of the assembly which is especially important for the object to choose the correct assembly instruction set. For example, the KernelWriterAssembly may dynamically test the assembler for v_mfma instructions for ISA (9,0,6) and will find alternatives if unsupported.
+
+ASM kernels are assembled into .o object files and finally linked into .co files. The file names are obtained from the Solution's Name property.
+
+### Source Kernels
+Solutions that have the KernelLanguage: Source property use the KernelWriterSource object to generate the actual kernel code. This object has the very complicated task of translating all of the solution properties, or meta-data, into a sequence of code modules that are eventually rendered into a string of C++ code and saved to file as .h and .cpp sources. The ISA property for source kernels is (0,0,0) which means that source kernels are compiled for all architecture targets. 
+
+Source kernels are compiled and assembled into .o files and extracted into .hsaco code modules per architecture. The file names are obtained from the Solution's Name property and decorated with the architecture target.
+
+### Final Code Object Libraries
+Depending on TensileCreateLibrary state for 'MergeFiles', the code object libraries may be linked together into monolithic libraries for each architecture. This just affects the number of library files in the final result of TensileCreateLibrary.
+
+## Tensile API
+
+
+
+
+
+
+
+
 
 
 
