@@ -29,6 +29,8 @@ Components from TensileCreateLibrary are used in a few different steps of the be
 9. Optimal solutions are then read from all Logic File outputs.
 10. Kernel libraries are generated from the solutions and their meta-data combined into a master solution library (TensileLibrary.dat)
 
+More specific details about the benchmark configs and protocol can be found [here](https://github.com/ROCmSoftwarePlatform/Tensile/wiki/Benchmark-Protocol)
+
 The final kernel libraries and master solution library can then be loaded by a client using the Tensile API. Tensile API will map user defined problems to specific kernels that are optimally suited to get the job done.
 
 Where does TensileCreateLibrary come in? TensileCreateLibrary contains components that are suitable for processing solution metadata to generate kernel sources, assemble/compile them, and link them into code object libraries. It is also suitable for combining and managing solution meta-data and their problem mappings. 
