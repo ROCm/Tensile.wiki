@@ -86,22 +86,7 @@ Solutions that have the KernelLanguage: Source property use the KernelWriterSour
 Source kernels are compiled and assembled into .o files and extracted into .hsaco code modules per architecture. The file names are obtained from the Solution's Name property and decorated with the architecture target.
 
 ### Final Code Object Libraries
-Depending on TensileCreateLibrary state for 'MergeFiles', the code object libraries may be linked together into monolithic libraries for each architecture. This just affects the number of library files in the final result of TensileCreateLibrary.
-
-## Tensile API
-
-
-
-
-
-
-
-
-
-
-
-
-
+Depending on TensileCreateLibrary state for 'MergeFiles', the code object libraries may be linked together into monolithic libraries for each architecture. This just affects the number of library files in the final result of TensileCreateLibrary. Again, there .co and .hsaco files have basically the same format, however the extensions allow distinguishing between ASM and SOURCE kernels.
 
 ## Usage:
 `$>Tensile/bin/TensileCreateLibrary <Options...> <LogicPath> <OutputPath> <RuntimeLanguage>`
@@ -143,4 +128,115 @@ Depending on TensileCreateLibrary state for 'MergeFiles', the code object librar
 `OutputPath` Output directory.
 
 `{OCL,HIP,HSA}` Chosen runtime language.
+
+## Tensile API
+So we put Library Logic files into TensileCreateLibrary and it spits out a Master Solution Library and Code Object Libraries. Now who uses them?
+
+'Clients' can invoke the Tensile API to run kernels on their data and solve the problems they are interested in. It was previously mentioned that clients, or Tensile API users don't need expert domain knowledge on AMDGPUs to run the best possible kernels to solve interesting problems. All they need is a domain knowledge on the problem they are trying to solve, and Tensile takes care of the rest.
+
+The Tensile API provides a C++ entrypoint to load TensileCreateLibrary outputs and to describe problems and invoke kernels.
+
+### Loading Master Solution Library
+Tensile API conveniently has a function to read in the master solution library to memory:
+
+     #include "Tensile/Tensile.hpp"
+
+     ...
+
+     auto library = LoadLibraryFile<ContractionProblem>(envDir.file("TensileLibrary").native());
+     ASSERT_NE(library, nullptr);
+
+### Loading Code Object Files
+Tensile API conveniently has a wrapper class to read code object files using HIP. Under the hood, hipModuleLoad is called:
+
+     #include Tensile/Hip/HipSolutionAdapter.h"
+     auto adapter = std::make_shared<hip::SolutionAdapter>(debug, "TENSILE_TEST_LIBRARY");
+     ASSERT_NE(adapter, nullptr);
+
+     for(auto file : envDir.glob("*.co"))
+     {
+         adapter->loadCodeObjectFile(file.native());
+     }
+
+     for(auto file : envDir.glob("*.hsaco"))
+     {
+         try
+         {
+             adapter->loadCodeObjectFile(file.native());
+         }
+         catch(std::logic_error& exc)
+         {
+             ...
+         }
+     }
+
+### Initialize Hardware
+Enumerate the current hardware architecture with HIP.
+
+    #include "hip/HipHardware.hpp"
+
+    auto hardware = hip::GetCurrentDevice();
+    ASSERT_NE(hardware, nullptr);
+
+### Defining the Problem
+A domain expert in the problem of interest can define its properties using the Tensile API:
+
+    #include "Tensile/ContractionProblem.hpp"
+
+    auto problem = ContractionProblem::GEMM(...);
+
+### Initialize Resources and Data
+Domain expert would need to allocate and initialize their host and device memory.
+
+    using TypedInputs = TypedContractionInputs<AType, BType, CType, DType, AlphaType, BetaType> 
+
+    TypedInputs hostData;
+    TypedInputs deviceInputs;
+
+    // Initialize host data and init values
+    hostData.a = new AType[aSize];
+    foreach(a = hostData.a, aSize)
+    {
+        a = ...
+    }
+
+    // Initialize device allocations and data
+    HIP_CHECK_EXC(hipMalloc(deviceInputs.a, aSize));
+    ...
+    // Copy data to GPU, if necessary
+    HIP_CHECK_EXC(
+            hipMemcpy(deviceInputs.a, hostData.a, aSize, hipMemcpyHostToDevice));
+    ...
+
+### Solve the Problem
+The domain expert would then use the objects already attained from the API to solve the problem and launch the kernels.
+`library->findBestSolution` evaluates the Master Solution Library predicate tree to find the optimal solution for the problem.
+The solution then provides the kernel meta-data as `KernelInvocation` objects. Each one represents a single kernel.
+The adapter then finds the kernel code inside the loaded hip module with via `hipModuleGetFunction()`. 
+Finally, the kernel is invoked by the adapter via `hipExtModuleLaunchKernel()`.
+
+    // Use the master solution library to find the best solution to the problem
+    auto solution = library->findBestSolution(problem, hardware*);
+
+    // Build the input parameters to pass to the kernel
+    std::vector<KernelInvocation> result = solution->solve(problem, inputs_d, *hardware);
+
+    // Launch the kernels
+    adapter->launchKernels(result);
+
+    // Copy the data back to host from GPU
+    HIP_CHECK_EXC(
+            hipMemcpy(hostData.a, deviceInputs.a, aSize, hipMemcpyDeviceToHost));
+
+    ...
+    // Release memory
+    delete[] hostData.a;
+    hipFree(deviceInputs.a);
+    ...    
+
+
+##Conclusion
+This page has in a nutshell described the context surrounding TensileCreateLibrary and it's role in benchmarking, generating kernel libraries and solution libraries, and how they are consumed by a client application using the Tensile API. Code snippets in this document should serve as pseudo code only as the API may change or evolve. It nevertheless serves as an overview of potential usage. Specific examples of this process can be seen in more complex projects such as HostLibraryTests/RunGEMMKernel_test.cpp among others. 
+
+
 
