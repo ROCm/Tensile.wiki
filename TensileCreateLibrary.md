@@ -235,7 +235,7 @@ Finally, the kernel is invoked by the adapter via `hipExtModuleLaunchKernel()`.
     ...    
 
 
-##Conclusion
+## Conclusion
 This page has in a nutshell described the context surrounding TensileCreateLibrary and it's role in benchmarking, generating kernel libraries and solution libraries, and how they are consumed by a client application using the Tensile API. Code snippets in this document should serve as pseudo code only as the API may change or evolve. It nevertheless serves as an overview of potential usage. Specific examples of this process can be seen in more complex projects such as HostLibraryTests/RunGEMMKernel_test.cpp among others. 
 
 
