@@ -33,7 +33,7 @@ Components from TensileCreateLibrary are used in a few different steps of the be
 9. Optimal solutions are then read from all Logic File outputs.
 10. Kernel libraries are generated from the solutions and their meta-data combined into a master solution library (TensileLibrary.dat)
 
-More specific details about the benchmark configs and protocol can be found [here](https://github.com/ROCmSoftwarePlatform/Tensile/wiki/Benchmark-Protocol)
+More specific details about the benchmark configs and protocol can be found [here.](https://github.com/ROCmSoftwarePlatform/Tensile/wiki/Benchmark-Protocol)
 
 The final kernel libraries and master solution library can then be loaded by a client using the Tensile API. Tensile API will map user defined problems to specific kernels that are optimally suited to get the job done.
 
@@ -67,7 +67,7 @@ Predicates are used to implement hierarchical searches. At each level of the hie
 
 
 ### Hardware layer
-This top level of the hierarchy requires the fewest comparisons as there are a limited amount of supported hardware available. At run time, we can only run kernels built for the hardware installed on the host machine. These are classified by 'gfx' architecture values. See [here] for supported architectures.(https://github.com/ROCmSoftwarePlatform/Tensile/wiki/Languages)
+This top level of the hierarchy requires the fewest comparisons as there are a limited amount of supported hardware available. At run time, we can only run kernels built for the hardware installed on the host machine. These are classified by 'gfx' architecture values. See [here](https://github.com/ROCmSoftwarePlatform/Tensile/wiki/Languages) for supported architectures.
 
 ### Operation layer
 The operation layer uses a coarse operation classification predicates. This includes things like GEMM TN and input types. There are a few more comparisons at this level.
