@@ -197,7 +197,7 @@ Depending on TensileCreateLibrary state for 'MergeFiles', the code object librar
 
 `[--generate-manifest-and-exit]` In the output directory, create a manifest file of expected outputs only.
 
-`[--library-format {yaml,msgpack}] Choose format of output library (default msgpack). Respective file extensions {.yaml,.dat}
+`[--library-format {yaml,msgpack}]` Choose format of output library (default msgpack). Respective file extensions {.yaml,.dat}
 
 `LogicPath` Path to LibraryLogic .yaml files.
 
