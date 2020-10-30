@@ -10,11 +10,12 @@ Linting can be done by running lint inside of tox, or running pylint.
 
 ## Host Library Tests
 Host Library Tests can be built and ran using the following commands:
-> git submodule init
-> mkdir build && cd build
->cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_COMPILER=/opt/rocm/bin/hipcc -DCODE_OBJECT_VERSION=V3 -DTensile_ROOT=$(pwd)/../Tensile ../HostLibraryTests
->make -j
->./TensileTests
+``` git submodule init
+ mkdir build && cd build
+ cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_COMPILER=/opt/rocm/bin/hipcc -DCODE_OBJECT_VERSION=V3 -DTensile_ROOT=$(pwd)/../Tensile ../HostLibraryTests
+ make -j
+ ./TensileTests 
+```
 
 ## Unit Tests
 Unit Tests are ran using the virtual testing environment tool called tox. There are 2 main filters: pre-checkin, and extended. Be sure to run pre-checkin tests locally before opening a PR.
