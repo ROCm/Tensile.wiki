@@ -3,7 +3,7 @@
 
 # Required Dependencies
 #### (One time only)
-* Ubuntu: `sudo apt install python3 python3-yaml libomp-dev libboost-program-options-dev libboost-filesystem-dev`
+* Ubuntu: `sudo apt install python3 python3-yaml libomp-dev libboost-program-options-dev libboost-filesystem-dev libtinfo-dev`
 
 # Optional Dependency
 * Ubuntu: `sudo apt install llvm-6.0-dev` if you're using the YAML backend`
