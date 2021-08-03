@@ -53,8 +53,6 @@ BenchmarkProblems:
         - DepthU: [ 8, 16]
         - VectorWidth: [1, 2, 4]
       BenchmarkForkParameters:
-      JoinParameters:
-        - MacroTile
       BenchmarkJoinParameters:
       BenchmarkFinalParameters:
         - ProblemSizes:
