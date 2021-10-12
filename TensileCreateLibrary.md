@@ -210,7 +210,7 @@ So we put Library Logic files into TensileCreateLibrary and it spits out a Maste
 
 'Clients' can invoke the Tensile API to run kernels on their data and solve the problems they are interested in. It was previously mentioned that clients, or Tensile API users don't need expert domain knowledge on AMDGPUs to run the best possible kernels to solve interesting problems. All they need is a domain knowledge on the problem they are trying to solve, and Tensile takes care of the rest.
 
-The Tensile API provides a C++ entrypoint to load TensileCreateLibrary outputs and to describe problems and invoke kernels.
+The Tensile API provides a C++ entrypoint to load TensileCreateLibrary outputs and to describe problems and invoke kernels. It also has support to accommodate both HIP and OpenCL backends to suit the users' workflow.
 
 ### Loading Master Solution Library
 Tensile API conveniently has a function to read in the master solution library to memory:
@@ -223,10 +223,15 @@ Tensile API conveniently has a function to read in the master solution library t
      ASSERT_NE(library, nullptr);
 
 ### Loading Code Object Files
-Tensile API conveniently has a wrapper class to read code object files using HIP. Under the hood, hipModuleLoad is called:
+Tensile API conveniently has wrapper classes to read code object files using either HIP or OpenCL backends under the hood:
 
      #include Tensile/Hip/HipSolutionAdapter.h"
      auto adapter = std::make_shared<hip::SolutionAdapter>(debug, "TENSILE_TEST_LIBRARY");
+ 
+     // Alternatively, in OpenCL
+     // #include Tensile/ocl/OclSolutionAdapter.h"
+     // auto adapter = std::make_shared<ocl::SolutionAdapter>(debug, "TENSILE_TEST_LIBRARY");
+
      ASSERT_NE(adapter, nullptr);
 
      for(auto file : envDir.glob("*.co"))
@@ -247,11 +252,15 @@ Tensile API conveniently has a wrapper class to read code object files using HIP
      }
 
 ### Initialize Hardware
-Enumerate the current hardware architecture with HIP.
+Enumerate the current hardware architecture with HIP or OpenCL.
 
     #include "hip/HipHardware.hpp"
-
     auto hardware = hip::GetCurrentDevice();
+
+    // Alternatively, in OpenCL
+    // #include "ocl/OclHardware.hpp"
+    // auto hardware = ocl::GetCurrentDevice();
+
     ASSERT_NE(hardware, nullptr);
 
 ### Defining the Problem
@@ -278,10 +287,20 @@ Domain expert would need to allocate and initialize their host and device memory
 
     // Initialize device allocations and data
     HIP_CHECK_EXC(hipMalloc(deviceInputs.a, aSize));
+
+    // Alternatively, in OpenCL
+    // cl::Buffer devA = {cl::Context::getDefault(), CL_MEM_READ_WRITE, aSize};
+    // deviceInputs.a = static_cast<AType*>(devA());
+
     ...
+
     // Copy data to GPU, if necessary
     HIP_CHECK_EXC(
             hipMemcpy(deviceInputs.a, hostData.a, aSize, hipMemcpyHostToDevice));
+    
+    // Alternatively, in OpenCL
+    // cl::CommandQueue::getDefault().enqueueWriteBuffer(devA, CL_TRUE, 0, aSize, hostData.a);
+
     ...
 
 ### Solve the Problem
@@ -304,10 +323,15 @@ Finally, the kernel is invoked by the adapter via `hipExtModuleLaunchKernel()`.
     HIP_CHECK_EXC(
             hipMemcpy(hostData.a, deviceInputs.a, aSize, hipMemcpyDeviceToHost));
 
+    // Alternatively, in OpenCL
+    // cl::CommandQueue::getDefault().enqueueReadBuffer(devA, CL_TRUE, 0, aSize, hostData.a);
+
     ...
     // Release memory
     delete[] hostData.a;
     hipFree(deviceInputs.a);
+
+    // Alternatively, in OpenCL C++ RAII destructor will clean up
     ...    
 
 
