@@ -32,9 +32,9 @@ cd repo
 git checkout master
 mkdir build
 cd build
-../Tensile/bin/Tensile ../Tensile/Configs/rocblas_sgemm_asm_only.yaml ./
+../Tensile/bin/Tensile ../Tensile/Configs/rocblas_sgemm_example.yaml ./
 ```
-After about 10 minutes of benchmarking, Tensile will output a yaml file with the winning kernels. This file contains the results of the winning kernels in the 3_LibraryLogic directory. 
+After about 1 minute of benchmarking, Tensile will output a yaml file with the winning kernels. This file contains the results of the winning kernels in the 3_LibraryLogic directory. 
 Spreadsheets and yaml files with the Benchmark Data for all kernels are available in the 2_BenchmarkData directory. 
 The client is built at the very beginning of the build, and is cached for future builds provided the output directory and client build files are unchanged. To use the client, do the following:
 ```
