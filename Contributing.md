@@ -24,6 +24,20 @@ Or by running flake8 directly from the repo's root directory:
 ```bash
 flake8 ./Tensile
 ```
+## Clang format check for CPP/.H files (Static Analysis)
+Clang-Format relies on a set of rules (styles) configured in a ".clang-format" file. This file can be found in the root of tensile directory.
+Clang format executable can be found in $CLANG_FORMAT_DIR folder, For ROCm version 5.2.3 it is /opt/rocm-5.2.3/llvm/bin/clang-format.
+
+Below command would format .cpp files and .h files according to the .clang-format rules. It is better to make the editor setup to run it on save.
+```clang-format -i -style=file <files>```
+
+Example command to display clang-format coding errors. This command is executed for each .cpp/.h file committed in Git. 
+```sh -c '$CLANG_FORMAT_DIR/clang-format -style=file ./Tensile/Source/client/source/HardwareMonitor.cpp | diff - ./Tensile/Source/client/source/HardwareMonitor.cpp'```
+
+Other clang format references,
+```https://confluence.amd.com/display/AVD/How+to+Automatically+Format+Code+Changes+using+Clang-Format+on+Commit```
+```https://confluence.amd.com/display/PRIME/Linter+-+Static+Code+Analysis```
+```https://confluence.amd.com/display/~mancchow/Right+click+clang-format```
 
 ## Client Tests
 
