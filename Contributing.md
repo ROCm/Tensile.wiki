@@ -34,11 +34,6 @@ Below command would format .cpp files and .h files according to the .clang-forma
 Example command to display clang-format coding errors. This command is executed for each .cpp/.h file committed in Git. 
 ```sh -c '$CLANG_FORMAT_DIR/clang-format -style=file ./Tensile/Source/client/source/HardwareMonitor.cpp | diff - ./Tensile/Source/client/source/HardwareMonitor.cpp'```
 
-Other clang format references,
-```https://confluence.amd.com/display/AVD/How+to+Automatically+Format+Code+Changes+using+Clang-Format+on+Commit```
-```https://confluence.amd.com/display/PRIME/Linter+-+Static+Code+Analysis```
-```https://confluence.amd.com/display/~mancchow/Right+click+clang-format```
-
 ## Client Tests
 
 HostLibraryTests are built on gtest. To run these tests you must download the submodule:
