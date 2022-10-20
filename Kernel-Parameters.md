@@ -4,6 +4,7 @@
  - **EdgeType:** Branch, ShiftPtr or None
  - **WorkGroup:** [dim0, dim1, LocalSplitU]
  - **ThreadTile:** [dim0, dim1]
+ - **MatrixInstruction:** Type of matrix instruction used for the calculation, and wave tiling parameters [InstructionM, InstructionN, InstructionK, InstructionB, BlocksInMDir, WaveTileM, WaveTileN, WaveGroupM, WaveGroupN]
  - **GlobalSplitU:** Split up summation among work-groups to create more concurrency. This option launches a kernel to handle the beta scaling, then a second kernel where the writes to global memory are atomic.
  - **PrefetchGlobalRead:** True means outer loop should prefetch global data one iteration ahead.
  - **PrefetchLocalRead:** True means inner loop should prefetch lds data one iteration ahead.
@@ -57,9 +58,10 @@ Next, is the data type supported by the kernel. In the example, S indicates sing
 | C    | Single-precision complex float |
 | Z    | Double-precision complex float |
 | H    | Half-precision float |
-| 4xi8 | 4 x 8-bit integer |
+| 4xi8 | 4 x 8-bit integer (deprecated, use I8) |
 | I    | 32-bit integer |
 | B    | Bfloat16 |
+| I8   | 8-bit integer |
 
 MT stands for macro tile. In the example, the macro tile is 64x256. The third number listed with macro tile (16 in the example) is the unroll depth, specified by the **DepthU** parameter.
 
@@ -67,24 +69,40 @@ After these standard name segments comes an alphabetized list of abbreviations o
 
 | Code | Parameter | Default |
 |------|-----------|---------|
+| 1LDSB | 1LDSBuffer | 0 |
 | APM | AggressivePerfMode | 1 |
+| AAV | AssertAlphaValue | False |
+| ABV | AssertBetaValue | False |
+| ACED | AssertCEqualsD | False |
 | AF0EM | AssertFree0ElementMultiple | 1 |
 | AF1EM | AssertFree1ElementMultiple | 1 |
 | AMAS | AssertMinApproxSize | -1 |
 | ASE | AssertSizeEqual | {} |
+| ASGT | AssertSizeGreaterThan | {} |
+| ASLT | AssertSizeLessThan | {} |
+| ASM | AssertSizeMultiple | {} |
 | ASAE | AssertStrideAEqual | {} |
 | ASBE | AssertStrideBEqual | {} |
+| ASCE | AssertStrideCEqual | {} |
+| ASDE | AssertStrideDEqual | {} |
 | ASEM | AssertSummationElementMultiple | 1 |
+| AAC | AtomicAddC | False |
 | BL | BufferLoad | True |
 | BS | BufferStore | True |
 | CDO | CheckDimOverflow | 0 |
 | CTDA | CheckTensorDimAsserts | False |
+| | CustomKernelName | |
 | DU | DepthU | -1 |
+| DULD | DepthULdsDivisor | 1 |
 | DTL | DirectToLds | False |
+| DTVA | DirectToVgprA | False |
+| DTVB | DirectToVgprB | False |
 | DAF | DisableAtomicFail | 0 |
 | DKP | DisableKernelPieces | 0 |
+| DVO | DisableVgprOverlapping | False |
 | ET | EdgeType | Branch |
 | EPS | ExpandPointerSwap | True |
+| R | Fp16AltImpl | False |
 | FL | FractionalLoad | 0 |
 | GR2A | GlobalRead2A | True |
 | GR2B | GlobalRead2B | True |
@@ -92,10 +110,13 @@ After these standard name segments comes an alphabetized list of abbreviations o
 | GRCGB | GlobalReadCoalesceGroupB | True |
 | GRCVA | GlobalReadCoalesceVectorA | True |
 | GRCVB | GlobalReadCoalesceVectorB | True |
+| GRPM | GlobalReadPerMfma | 1 |
 | GRVW | GlobalReadVectorWidth | -1 |
 | GSU | GlobalSplitU | 1 |
+| GSUA | GlobalSplitUAlgorithm | SingleBuffer |
 | GSUSARR | GlobalSplitUSummationAssignmentRoundRobin | True |
 | GSUWGMRR | GlobalSplitUWorkGroupMappingRoundRobin | False |
+| GLS | GroupLoadStore | False |
 | ISA | ISA | |
 | IU | InnerUnroll | 1 |
 | IA | InterleaveAlpha | 0 |
@@ -105,12 +126,15 @@ After these standard name segments comes an alphabetized list of abbreviations o
 | LPA | LdsPadA | 0 |
 | LPB | LdsPadB | 0 |
 | LDL | LocalDotLayout | 1 |
+| LRVW | LocalReadVectorWidth | -1 |
+| LWPM | LocalWritePerMfma | -1 |
 | LR2A | LocalRead2A | True |
 | LR2B | LocalRead2B | True |
 | LW2A | LocalWrite2A | True |
 | LW2B | LocalWrite2B | True |
 | LDW | LoopDoWhile | False |
 | LT | LoopTail | True |
+| MAD or FMA | MACInstruction | FMA |
 | MT | MacroTile | |
 | MTSM | MacroTileShapeMax | 64 |
 | MTSM | MacroTileShapeMin | 1 |
@@ -118,13 +142,18 @@ After these standard name segments comes an alphabetized list of abbreviations o
 | MI | MatrixInstruction | [] |
 | MO | MaxOccupancy | 40 |
 | MVN | MaxVgprNumber | 256 |
+| MIAV | MIArchVgpr | False |
 | MVN | MinVgprNumber | 0 |
 | NTA | NonTemporalA | 0 |
 | NTB | NonTemporalB | 0 |
 | NTC | NonTemporalC | 0 |
+| NTD | NonTemporalD | 0 |
+| NR | NoReject | False |
+| NEPBS | NumElementsPerBatchStore | 0 |
 | NLCA | NumLoadsCoalescedA | 1 |
 | NLCB | NumLoadsCoalescedB | 1 |
 | ONLL | OptNoLoadLoop | 1 |
+| OPLV | OptPreLoopVmcnt | True |
 | PBD | PackBatchDims | 0 |
 | PFD | PackFreeDims | 1 |
 | PG | PackGranularity | 2 |
@@ -133,18 +162,30 @@ After these standard name segments comes an alphabetized list of abbreviations o
 | PWC | PerformanceWaitCount | -1 |
 | PWL | PerformanceWaitLocation | -1 |
 | PK | PersistentKernel | 0 |
+| PKAB | PersistentKernelAlongBatch | False |
 | PAP | PrefetchAcrossPersistent | 0 |
+| PAPM | PrefetchAcrossPersistentMode | 0 |
 | PGR | PrefetchGlobalRead | True |
 | PLR | PrefetchLocalRead | 1 |
 | RK | ReplacementKernel | False |
 | SGR | ScheduleGlobalRead | 1 |
 | SIA | ScheduleIterAlg | 1 |
 | SLW | ScheduleLocalWrite | 1 |
+| SS | SourceSwap | False |
 | SU | StaggerU | 32 |
 | SUM | StaggerUMapping | 0 |
 | SUS | StaggerUStride | 256 |
+| SCIU | StoreCInUnroll | False |
+| SCIUE | StoreCInUnrollExact | False |
+| SCIUI | StoreCInUnrollInterval | 1 |
+| SCIUP | StoreCInUnrollPostLoop | False |
+| SPO | StorePriorityOpt | False |
+| SRVW | StoreRemapVectorWidth | 0 |
+| SSO | StoreSyncOpt | 0 |
 | SVW | StoreVectorWidth | -1 |
 | SNLL | SuppressNoLoadLoop | False |
+| TSGRA | ThreadSeparateGlobalReadA | 0 |
+| TSGRB | ThreadSeparateGlobalReadB | 0 |
 | TT | ThreadTile | [4, 4] |
 | TLDS | TransposeLDS | 0 |
 | UIIDU | UnrollIncIsDepthU | 0 |
@@ -155,6 +196,9 @@ After these standard name segments comes an alphabetized list of abbreviations o
 | VAW | VectorAtomicWidth | -1 |
 | VS | VectorStore | True |
 | VW | VectorWidth | -1 |
+| WSGRA | WaveSeparateGlobalReadA | 0 |
+| WSGRB | WaveSeparateGlobalReadB | 0 |
+| WS | WavefrontSize | 64 |
 | WG | WorkGroup | [16, 16, 1] |
 | WGM | WorkGroupMapping | 8 |
 | WGMT | WorkGroupMappingType | B |
