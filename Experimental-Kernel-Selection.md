@@ -11,3 +11,5 @@ The table below illustrates mean efficiency speedup (compared to the existing se
 | FP16        | NN<br>NT<br>TN  | 1.2x<br>1.1x<br>1.4x | 1.2x<br>1.1x<br>1.5x |
 | FP32        | NN<br>NT<br>TN  | 1.2x<br>1.1x<br>1.1x | 1.2x<br>1.1x<br>1.2x |
 | BF16        | NN<br>NT<br>TN  | 1.2x<br>1.2x<br>1.4x | 1.2x<br>1.3x<br>1.5x |
+
+Experimental selection is enabled/disabled using the `TENSILE_EXPERIMENTAL_SELECTION` environmental variable (see [here](https://github.com/ROCmSoftwarePlatform/Tensile/wiki/Environment-Variables) for details).
