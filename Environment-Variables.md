@@ -8,4 +8,4 @@ The Tensile client recognizes the following environment variables that enable te
 | TENSILE_TAM_SELECTION_ENABLE | Enables tile aware solution selection. |
 | TENSILE_SOLUTION_INDEX | Prints the index of the selected solution. |
 | TENSILE_METRIC | Override the default distance metrix for solution selection. Can be set to "Euclidean", "JSD", "Manhattan", "Ratio", or "Random". |
-| TENSILE_EXPERIMENTAL_SELECTION | Experimental kernel selection for GEMM.<br><br>Options:<br>**0 or unset** - default kernel selection is used.<br>**any values besides 0** - experimental kernel selection is used. |
+| TENSILE_EXPERIMENTAL_SELECTION | Experimental kernel selection for GEMM.<br><br>Options:<br>**0 or unset** - default kernel selection is used.<br>**any values besides 0** - experimental kernel selection is used.<br><br>See [Experimental Kernel Selection](https://github.com/ROCmSoftwarePlatform/Tensile/wiki/Experimental-Kernel-Selection) page for details. |
