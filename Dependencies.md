@@ -4,6 +4,7 @@
 # Required Dependencies
 #### (One time only)
 * Ubuntu: `sudo apt install python3 python3-yaml libomp-dev libboost-program-options-dev libboost-filesystem-dev libtinfo-dev`
+* joblib library: `pip install joblib`
 
 # Optional Dependency
 * Ubuntu: `sudo apt install libmsgpack-dev` if you're using the msgpack backend
