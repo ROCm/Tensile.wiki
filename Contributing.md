@@ -1,3 +1,5 @@
+> This page is deprecated as of 2024-06-14. New documentation is being created to replace it.
+
 We'd love your help, but...
 
 1. Never check in a tab (\t); use 4 spaces.
