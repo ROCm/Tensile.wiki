@@ -1,3 +1,5 @@
+> This page is deprecated as of 2024-06-14. New documentation is being created to replace it.
+
 Tensile offers multiple test suites- Host Library Tests, and Unit Tests. There's also support for linting and format checking.
 
 ## Required Dependencies
