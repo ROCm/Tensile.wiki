@@ -15,7 +15,7 @@ We'd love your help, but...
 
 ## Lint
 
-Python scripts can be run through a linting program using tox (needs tox 3.14.5 and python 3.5 or newer):
+Python scripts can be run through a linting program using tox (needs tox 4.0+, python 3.8+, pytest 7.2+, and pytest-xdist 3.3+):
 
 ```bash
 tox -e lint
