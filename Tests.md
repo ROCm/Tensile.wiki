@@ -21,4 +21,4 @@ Host Library Tests can be built and ran using the following commands:
 
 ## Unit Tests
 Unit Tests are ran using the virtual testing environment tool called tox. There are 2 main filters: pre_checkin, and extended. Be sure to run pre_checkin tests locally before opening a PR.
-> tox --workdir test_dir -e py38 -- Tensile/Tests -m pre_checkin
+> tox --workdir test_dir -e ci -- -m pre_checkin
