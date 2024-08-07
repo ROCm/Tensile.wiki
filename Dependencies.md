@@ -1,3 +1,5 @@
+> This page is deprecated as of 2024-06-14. New documentation is being created to replace it.
+
 # CMake
 - CMake 3.13
 
