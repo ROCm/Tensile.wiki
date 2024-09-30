@@ -1,4 +1,4 @@
-> This page is deprecated as of 2024-09-30. New documentation is under active development.
+> This page is deprecated as of 2024-09-30 and will be removed in ROCm 6.4. New documentation is under active development.
 
 # Example Problems
 
