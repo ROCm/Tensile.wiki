@@ -1,3 +1,5 @@
+> This page is deprecated as of 2024-09-30. New documentation is under active development.
+
 # Example Problems
 
 - Standard GEMM has 4 variants (2 free indices (i, j) and 1 summation index l) 
