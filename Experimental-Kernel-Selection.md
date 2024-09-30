@@ -1,4 +1,4 @@
-> This page is deprecated as of 2024-09-30. New documentation is under active development.
+> This page is deprecated as of 2024-09-30 and will be removed for ROCm 6.4. New documentation is under active development.
 
 Selecting the optimal kernel/solution for an arbitrary GEMM (or tensor contraction), is an area of active development. Experimental selection is provided to allow users early access to the latest developments. These methods are design to select GPU kernels in an intelligent way and obtain good performance.
 
