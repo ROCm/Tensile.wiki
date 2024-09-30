@@ -1,3 +1,5 @@
+> This file is deprecated as of 2024-09-30 and will be removed for ROCm 6.4. New documentation is under active development.
+
 The Tensile client recognizes the following environment variables that enable test or debugging features:
 
 | Env Variable | Usage |
