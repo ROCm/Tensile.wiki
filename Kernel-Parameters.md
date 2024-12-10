@@ -1,3 +1,6 @@
+> [!WARNING]
+> This wiki is obsolete. For the latest documentation, go to [rocm.docs.amd.com/projects/Tensile](https://rocm.docs.amd.com/projects/Tensile/en/latest/src/index.html)
+
 # Solution / Kernel Parameters
  - **LoopDoWhile:** True=DoWhile loop, False=While or For loop
  - **LoopTail:** Additional loop with LoopUnroll=1.
