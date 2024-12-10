@@ -1,3 +1,6 @@
+> [!WARNING]
+> This wiki is obsolete. For the latest documentation, go to [rocm.docs.amd.com/projects/Tensile](https://rocm.docs.amd.com/projects/Tensile/en/latest/src/index.html)
+
 Tensile uses an incremental and "programmable" [[benchmarking protocol|Benchmark-Protocol]].
 
 ## Example Benchmark config.yaml as input file to Tensile
