@@ -1,3 +1,6 @@
+> [!WARNING]
+> This wiki is obsolete. For the latest documentation, go to [rocm.docs.amd.com/projects/Tensile](https://rocm.docs.amd.com/projects/Tensile/en/latest/src/index.html)
+
 ## Definitions
 **Benchmark Run:** Given a benchmark config (see Tensile/Configs/ for examples), generate a set of potential suitor solutions to solve a problem defined by parameterized properties. Run the generated kernels with specified sizes / ranges and record their performance. The best performing kernels for the given benchmark are selected and written to out as Library Logic.
 
@@ -45,108 +48,6 @@ The final kernel libraries and master solution library can then be loaded by a c
 Where does TensileCreateLibrary come in? TensileCreateLibrary contains components that are suitable for processing solution metadata to generate kernel sources, assemble/compile them, and link them into code object libraries. It is also suitable for combining and managing solution meta-data and their problem mappings. 
 
 TensileCreateLibrary is mainly used to aggregate a given set of solutions into a master solution library and to generate and bundle associated kernels into code object libraries. The outputs are specifically the master solution library (TensileLibrary.dat) and the code object libraries (.co/.hsaco).
-
-## Master Solution Library
-Now that we have an aggregate of solutions and their kernels, how are solutions solutions selected and kernels executed at run time? To see how this works, we need to know a little bit more about the structure of the Master Solution Library. It is inefficient to check EVERY solution for suitability, so they are organized in a hierarchical structure to drastically reduce search time. Note this is subject to change over time, but as of the time of writing, it fits the structure below.
-
-### Library Hierarchy
-Libraries are used to implement hierarchical searches. At each level of the hierarchy, the predicates must be asserted before moving to the next level.
-![image](https://user-images.githubusercontent.com/63608002/93645464-4f243a00-f9c1-11ea-853f-f982dd13c744.png)
-
-### Hardware layer
-This top level of the hierarchy requires the fewest comparisons as there are a limited amount of supported hardware available. At run time, we can only run kernels built for the hardware installed on the host machine. These are classified by 'gfx' architecture values. See [here](https://github.com/ROCmSoftwarePlatform/Tensile/wiki/Languages) for supported architectures.
-
-### Problem Map
-The problem map layer uses coarse problem operation classifications. This includes ops like GEMM TT or GEMM TN, which are coded 
-similar to the following: Contraction_l_Alik_Bjlk_Cijk_Dijk. There are a few more comparisons at this level.
-
-### Problem
-The problem library layer is more targeted around specific problem properties. This includes input types or other properties like high precision accumulate. For example, each GEMM kernel can only target specific input and output types and memory mappings otherwise it would need to change its implementation drastically.
-
-### Size and speed
-Next, problem sizes are matched based on minimum euclidean distance. Benchmarking is not done for every size imaginable so we must match the closest possible size. Solutions must also pass a final predicate that compares finer details of the problem description (example: CDStridesEqual: true AND KernelLanguageCompatible=ASM, ...). If the predicate fails then it is not included in the final selection.
-
-At this point we may have a small pool of kernels that can correctly solve the problem and have performance data for solving a problem of similar size. Based on what we know of the benchmarking, the kernel with the highest speed is selected to ultimately solve the problem.
-
-### IRL
-Let's see a REAL example of a TensileLibrary.yaml file looks like:
-
-    ---
-    library:
-      rows:
-      - library:
-          map:
-            Contraction_l_Alik_Bjlk_Cijk_Dijk:            <-- Problem Operation 
-              rows:
-              - library:
-                  distance: Euclidean                     <-- Distance measure by Euclidean method
-                  properties:
-                  - {index: 0, type: FreeSizeA}           <-- Size properties used to measure distance
-                  - {index: 0, type: FreeSizeB}    
-                  - {index: 0, type: BoundSize}
-                  table:
-                  - key: [1, 1, 1]                        <-- Benchmarked size
-                    speed: 0.00013586956220247663         <-- Benchmarked speed
-                    value: {index: 53, type: Single}      <-- Solution is index 53!
-                  
-                   ... thousands more benchmark key-pairs
- 
-                  type: Matching                          <-- Matching table ^^^
-                predicate: 
-                  type: And
-                  value:
-                  - type: TypesEqual                      
-                    value: [Half, Half, Float, Float]        
-                  - {type: HighPrecisionAccumulate, value: true}
-              type: Problem                               <-- Problem Layer
-          property: {type: OperationIdentifier}           <-- Problem Map Layer
-          type: ProblemMap
-        predicate:
-          type: AMDGPU                                    <-- Hardware Layer
-          value: {type: Processor, value: gfx900}
-     type: Hardware
-    solutions:                                            <-- Begins the master solution list vvv
-    - debugKernel: false                                      
-      hardwarePredicate: {type: TruePred}
-      ideals: {}
-      index: 0                                            <-- Solution Index
-      info: {1LDSBuffer: '0', AggressivePerfMode: '1', ... lots more
-      }
-      name: Cijk_Alik_Bjlk_HSBH_MT16x16x8_SE_AF0EM2_AMAS3_ASEM2_EPS1_GRVW2_ISA900_K1_KLA_LRVW2_PGR1_PLR1_TT2_2_VW2_WG8_8_1_WGM1
-      problemPredicate:                                       <-- Predicate: types must match + HPA + others
-        type: And
-        value:
-        - {index: -1, type: BoundSizeMultiple, value: 2}
-        - {index: 0, type: FreeSizeAMultiple, value: 2}
-        - {type: OperationIdentifierEqual, value: Contraction_l_Alik_Bjlk_Cijk_Dijk}
-        - type: TypesEqual
-          value: [Half, Half, Float, Float]
-        - {type: HighPrecisionAccumulate, value: true}
-        ...
-      problemType: {aType: Half, bType: Half, cType: Float, dType: Float, highPrecisionAccumulate: true,  <-- Problem that kernel can solve
-        operationIdentifier: Contraction_l_Alik_Bjlk_Cijk_Dijk, useBeta: true, useInitialStridesAB: false,
-        useInitialStridesCD: false}
-      sizeMapping:                                             <-- Begin kernel properties meta-data 
-        depthU: 8
-        globalAccumulation: false
-        globalSplitU: 1
-        macroTile: [16, 16, 1]
-      
-    ... Many more properties
-    
-    - debugKernel: false                                       <-- Next solution, and so on. 
-       hardwarePredicate: {type: TruePred}
-       ideals: {}
-       index: 1
-
-
-
-    ... Many more, hundreds of solutions
-
-
-    ...EOF
-
-Due to the .yaml indenting and structure, it is a bit difficult to understand the hierarchy just from looking at the file itself; this is why the real example wasn't covered until now. This file is however parsed and organized in memory to implement the hierarchy structure previously discussed.
    
 ## Code Object Libraries
 Kernels are compiled into shared object libraries. These are identified by their file extensions .co/.hsaco. The only difference between them is that .co libs are ASM kernels and .hsaco libs are SOURCE kernels. Same ABI, same format.
