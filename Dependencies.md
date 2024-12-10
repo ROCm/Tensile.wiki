@@ -1,4 +1,5 @@
-> This page is deprecated as of 2024-06-14. New documentation is being created to replace it.
+> [!WARNING]
+> This wiki is obsolete. For the latest documentation, go to [rocm.docs.amd.com/projects/Tensile](https://rocm.docs.amd.com/projects/Tensile/en/latest/src/index.html)
 
 # CMake
 - CMake 3.13
