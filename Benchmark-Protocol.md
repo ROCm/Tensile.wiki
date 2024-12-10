@@ -1,3 +1,6 @@
+> [!WARNING]
+> This wiki is obsolete. For the latest documentation, go to [rocm.docs.amd.com/projects/Tensile](https://rocm.docs.amd.com/projects/Tensile/en/latest/src/index.html)
+
 ### Old Benchmark Architecture was Intractable
 
 The benchmarking strategy from version 1 was vanilla flavored brute force:
